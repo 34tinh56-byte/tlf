@@ -1,18 +1,10 @@
-TLF App iPhone – cập nhật V6.5 (thanh trạng thái cùng màu với trang, màn hình chờ sáng)
-
-Bước này giúp phần trên cùng của màn hình (giờ, pin, sóng) KHÔNG còn bị đen khi bạn dùng nền Sáng:
-thanh trạng thái sẽ lấy đúng màu nền của TLF (Sáng, Tối, Phát sáng, hoặc Tự động theo iPhone).
+TLF App iPhone – cập nhật V6.6 (biểu tượng TLF mới, màn hình chờ mới)
 
 1. Trên GitHub, mở repo của app (34tinh56-byte/tlf) → Add file → Upload files.
 2. Kéo thả TẤT CẢ các file trong thư mục iphone này (ghi đè file cũ) → Commit changes:
-   index.html, sw.js, manifest.webmanifest, logo.svg, các ảnh icon, 12 ảnh splash-*.png (nền tối)
-   và 12 ảnh splash-l-*.png (nền sáng – file mới).
+   index.html, sw.js, manifest.webmanifest, logo.svg, 5 ảnh biểu tượng (apple-touch-icon.png, favicon-32.png,
+   icon-192.png, icon-512.png, icon-maskable-512.png), 12 ảnh splash-*.png (nền tối) và 12 ảnh splash-l-*.png (nền sáng).
    KHÔNG xóa hay sửa config.js (chứa link TLF của bạn) – thư mục này cố ý không có file đó.
 3. Đợi 1–2 phút cho GitHub Pages cập nhật.
-4. BẮT BUỘC với bản này: iPhone chỉ đọc kiểu thanh trạng thái lúc "Thêm vào Màn hình chính".
-   Nhấn giữ biểu tượng TLF cũ → Xóa ứng dụng (chỉ xóa biểu tượng, dữ liệu vẫn ở Google Sheets),
-   mở link app bằng Safari → nút Chia sẻ → Thêm vào MH chính → mở TLF từ biểu tượng mới.
-5. Mở TLF một lần, chọn nền bạn thích (⋯ → Giao diện). Từ lần mở sau, cả màn hình chờ cũng đúng màu.
-   (Đăng nhập lại một lần nếu app hỏi.)
-   Chữ giờ / pin do iPhone tự chọn theo chế độ Sáng / Tối của máy: đẹp nhất khi nền TLF cùng chế độ
-   với iPhone – chọn nền "Tự động" là luôn khớp.
+4. Để iPhone lấy biểu tượng mới: nhấn giữ biểu tượng TLF cũ → Xóa ứng dụng (chỉ xóa biểu tượng, dữ liệu vẫn ở Google Sheets),
+   mở link app bằng Safari → nút Chia sẻ → Thêm vào MH chính → mở TLF từ biểu tượng mới. (Đăng nhập lại một lần nếu app hỏi.)

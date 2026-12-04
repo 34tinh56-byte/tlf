@@ -66,7 +66,7 @@
   .screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));text-align:center;z-index:2;background:var(--brand);color:#fff;transition:opacity .35s;overflow:auto}
   .screen[hidden]{display:none}
   .screen.fade{opacity:0;pointer-events:none}
-  .logo{width:96px;height:96px;filter:drop-shadow(0 0 22px rgba(242,107,58,.45)) drop-shadow(0 12px 26px rgba(0,0,0,.6))}
+  .logo{width:96px;height:96px;filter:drop-shadow(0 16px 30px rgba(255,46,126,.4)) drop-shadow(0 0 22px rgba(255,138,46,.32))}
   h1{margin:16px 0 4px;font-size:28px;letter-spacing:2px}
   p{margin:6px 0;color:rgba(255,255,255,.86);font-size:15px;line-height:1.5;max-width:340px}
   .spin{width:26px;height:26px;margin-top:22px;border-radius:50%;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;animation:sp .8s linear infinite}
@@ -93,8 +93,7 @@
   #slow{position:fixed;left:0;right:0;bottom:calc(30px + env(safe-area-inset-bottom));z-index:2147483001;display:flex;flex-direction:column;align-items:center}
   #slow[hidden]{display:none}
   #slow p{margin:0 0 4px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.25)}
-/* V6.4.9: màn hình chờ – nền đêm, ánh sáng theo màu chủ đề, logo mới */
-/* V6.4.9: màn hình chờ – nền đêm, ánh sáng theo màu chủ đề, logo mới */
+/* V6.6: màn hình chờ – biểu tượng TLF mới, chữ TLF cách điệu, thanh tải màu thương hiệu (giống trong TLF) */
 #tlfBoot{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#EEF1F7;background:#05070B;font-family:'Be Vietnam Pro',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;transition:opacity .5s ease,transform .5s ease;--tb1:#F26B3A;--tb2:#FF8A5C}
 #tlfBoot.out{opacity:0;transform:scale(1.03);pointer-events:none}
 .tb-bg{position:absolute;inset:0;pointer-events:none;background:radial-gradient(900px 600px at 50% 38%,#121a2b 0%,transparent 62%)}
@@ -104,21 +103,19 @@
 .tb-bg .b3{width:240px;height:240px;left:55%;top:58%;background:#38BDF8;opacity:.12;animation-delay:-6s}
 .tb-bg:after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px;-webkit-mask-image:radial-gradient(circle at 50% 42%,#000,transparent 70%);mask-image:radial-gradient(circle at 50% 42%,#000,transparent 70%)}
 .tb-c{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px;max-width:92vw}
-.tb-ring{position:relative;width:132px;height:132px;display:grid;place-items:center}
-.tb-ring svg.tb-arc{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform:rotate(-90deg);animation:tbSpin 1.6s linear infinite}
-.tb-arc circle{fill:none;stroke-width:3}
-.tb-arc .r0{stroke:rgba(255,255,255,.07)}
-.tb-arc .r1{stroke:var(--tb1);stroke-linecap:round;stroke-dasharray:90 260;filter:drop-shadow(0 0 6px var(--tb1))}
-.tb-logo{width:84px;height:84px;filter:drop-shadow(0 0 20px color-mix(in srgb,var(--tb1) 65%,transparent)) drop-shadow(0 10px 24px rgba(0,0,0,.6));animation:tbPulse 2.6s ease-in-out infinite}
-.tb-logo svg{display:block;width:100%;height:100%}
-.tb-t{margin:22px 0 2px;font-size:30px;font-weight:800;letter-spacing:.32em;padding-left:.32em;line-height:1.1;background:linear-gradient(90deg,#fff,color-mix(in srgb,var(--tb1) 55%,#fff));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tb-icon{width:96px;height:96px;border-radius:24px;filter:drop-shadow(0 18px 34px rgba(255,46,126,.34)) drop-shadow(0 0 26px rgba(255,138,46,.32));animation:tbPulse 2.8s ease-in-out infinite}
+.tb-icon svg{display:block;width:100%;height:100%}
+.tb-word{margin:22px 0 2px;height:38px;line-height:0;color:#fff}
+.tb-word svg{display:block;height:100%;width:auto}
+.tb-bar{position:relative;width:136px;height:4px;margin:20px auto 0;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}
+.tb-bar i{position:absolute;top:0;bottom:0;left:-40%;width:40%;border-radius:4px;background:linear-gradient(90deg,#FFB020,#FF5A3C,#FF2E7E);animation:tbBar 1.25s ease-in-out infinite}
+@keyframes tbBar{to{left:100%}}
 .tb-tag{margin:6px 0 0;font-size:13px;color:#8C95A8;letter-spacing:.3px}
 .tb-hi{margin:24px 0 0;font-size:15.5px;font-weight:600;min-height:20px;color:#EEF1F7}
 .tb-step{margin:8px 0 0;font-size:12.5px;color:#8C95A8;min-height:18px;transition:opacity .25s}
 .tb-quote{position:absolute;left:24px;right:24px;bottom:calc(28px + env(safe-area-inset-bottom,0px));margin:0 auto;max-width:460px;text-align:center;font-size:13px;line-height:1.55;color:#8C95A8}
 .tb-quote b{display:block;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--tb1);margin-bottom:3px;text-shadow:0 0 12px color-mix(in srgb,var(--tb1) 60%,transparent)}
 @keyframes tbPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
-@keyframes tbSpin{to{transform:rotate(270deg)}}
 @keyframes tbFloat{to{transform:translate3d(36px,26px,0) scale(1.08)}}
 @media (prefers-reduced-motion:reduce){#tlfBoot *{animation:none!important}}
 /* V6.5: màn hình chờ sáng – nền Sáng, hoặc Tự động khi iPhone đang ở chế độ sáng */
@@ -129,10 +126,9 @@ html.lt-boot .tb-bg .b1{background:#8FB0FF;opacity:.34}
 html.lt-boot .tb-bg .b2{background:#D2C4FF;opacity:.38}
 html.lt-boot .tb-bg .b3{background:var(--tb1);opacity:.12}
 html.lt-boot .tb-bg:after{background-image:radial-gradient(rgba(0,0,0,.055) 1px,transparent 1px)}
-html.lt-boot .tb-arc .r0{stroke:rgba(0,0,0,.07)}
-html.lt-boot .tb-arc .r1{filter:none}
-html.lt-boot .tb-logo{filter:drop-shadow(0 0 18px color-mix(in srgb,var(--tb1) 35%,transparent)) drop-shadow(0 10px 22px rgba(0,0,0,.16))}
-html.lt-boot .tb-t{background:none;color:#1C1C1E;-webkit-text-fill-color:#1C1C1E}
+html.lt-boot .tb-icon{filter:drop-shadow(0 16px 30px rgba(255,46,126,.26)) drop-shadow(0 8px 16px rgba(0,0,0,.1))}
+html.lt-boot .tb-word{color:#111114}
+html.lt-boot .tb-bar{background:rgba(0,0,0,.08)}
 html.lt-boot .tb-tag,html.lt-boot .tb-step,html.lt-boot .tb-quote{color:#6E6E73}
 html.lt-boot .tb-hi{color:#111114}
 html.lt-boot .tb-quote b{text-shadow:none}
@@ -154,12 +150,10 @@ html.lt-boot .tb-quote b{text-shadow:none}
 <div id="boot" class="screen">
   <div id="tlfBoot" role="status" aria-label="TLF đang mở">
     <div class="tb-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
-    <div class="tb-c"><div class="tb-ring"><svg class="tb-arc" viewBox="0 0 132 132" aria-hidden="true"><circle class="r0" cx="66" cy="66" r="62"/><circle class="r1" cx="66" cy="66" r="62"/></svg><div class="tb-logo"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="tbL9g" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse"><stop offset="0" style="stop-color:var(--primary,#F26B3A)"/><stop offset="1" style="stop-color:var(--primary-2,#FF8A5C)"/></linearGradient><radialGradient id="tbL9b" cx="30%" cy="18%" r="95%"><stop offset="0" stop-color="#262E40"/><stop offset=".55" stop-color="#121722"/><stop offset="1" stop-color="#07090E"/></radialGradient></defs><rect width="48" height="48" rx="14" fill="url(#tbL9b)"/><rect x=".6" y=".6" width="46.8" height="46.8" rx="13.4" fill="none" stroke="url(#tbL9g)" stroke-opacity=".55" stroke-width="1.2"/><path d="M34.7 15A14 14 0 1 0 38 24" fill="none" stroke="url(#tbL9g)" stroke-width="3.3" stroke-linecap="round"/><path d="M16.6 24.4l5.1 5.1L33.2 17.7" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="37.7" cy="13.3" r="2.5" fill="url(#tbL9g)"/></svg></div></div>
-      <div class="tb-t">TLF</div><p class="tb-tag">Công việc · Học tập · Cuộc sống</p><p class="tb-hi" id="tbHi"></p><p class="tb-step" id="tbStep"></p></div>
+    <div class="tb-c"><div class="tb-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="tbI66b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB020"/><stop offset=".48" stop-color="#FF5A3C"/><stop offset="1" stop-color="#FF2E7E"/></linearGradient><radialGradient id="tbI66h" cx=".28" cy=".05" r=".9"><stop offset="0" stop-color="#FFF6D6" stop-opacity=".55"/><stop offset=".45" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><linearGradient id="tbI66s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".5"/><stop offset=".35" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".12"/></linearGradient><filter id="tbI66f" x="-20%" y="-30%" width="140%" height="170%"><feDropShadow dx="0" dy="4" stdDeviation="4.5" flood-color="#8A0F3A" flood-opacity=".32"/></filter></defs><rect width="120" height="120" rx="27" fill="url(#tbI66b)"/><rect width="120" height="120" rx="27" fill="url(#tbI66h)"/><rect x=".9" y=".9" width="118.2" height="118.2" rx="26.2" fill="none" stroke="url(#tbI66s)" stroke-width="1.8"/><g transform="translate(15.72 39.50) scale(0.4100)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="21" filter="url(#tbI66f)"><path d="M10 10H64M37 10V90M92 10V90H134M162 90V10H206" stroke="#FFFFFF"/><path d="M162 50L176 63L204 37" stroke="#141826"/></g></svg></div>
+      <div class="tb-word"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 222 108" role="img" aria-label="TLF"><defs><linearGradient id="tbW66" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FFB020"/><stop offset=".55" stop-color="#FF5A3C"/><stop offset="1" stop-color="#FF2E7E"/></linearGradient></defs><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="21"><path d="M10 10H64M37 10V90M92 10V90H134M162 90V10H206" stroke="currentColor"/><path d="M162 50L176 63L204 37" stroke="url(#tbW66)"/></g></svg></div><p class="tb-tag">Công việc · Học tập · Cuộc sống</p><div class="tb-bar" aria-hidden="true"><i></i></div><p class="tb-hi" id="tbHi"></p><p class="tb-step" id="tbStep"></p></div>
     <p class="tb-quote" id="tbQuote"></p></div>
-  <div class="slow" id="slow" hidden><p>Mạng hơi chậm, TLF vẫn đang mở…</p><button class="ghost" onclick="reloadApp()">Thử lại</button></div>
-</div>
-<script>(function () {
+  <script>(function () {
   var b = document.getElementById('tlfBoot'); if (!b) return;
   window.__tlfBootT0 = Date.now();
   var h = new Date().getHours(), part = h >= 5 && h < 11 ? 'morning' : h >= 11 && h < 17 ? 'day' : h >= 17 && h < 20 ? 'evening' : 'night';
