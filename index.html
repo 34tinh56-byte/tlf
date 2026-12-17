@@ -66,7 +66,7 @@
   .screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));text-align:center;z-index:2;background:var(--brand);color:#fff;transition:opacity .35s;overflow:auto}
   .screen[hidden]{display:none}
   .screen.fade{opacity:0;pointer-events:none}
-  .logo{width:96px;height:96px;filter:drop-shadow(0 16px 30px rgba(255,46,126,.4)) drop-shadow(0 0 22px rgba(255,138,46,.32))}
+  .logo{width:96px;height:96px;filter:drop-shadow(0 16px 30px rgba(139,92,246,.45)) drop-shadow(0 0 22px rgba(255,61,127,.28))}
   h1{margin:16px 0 4px;font-size:28px;letter-spacing:2px}
   p{margin:6px 0;color:rgba(255,255,255,.86);font-size:15px;line-height:1.5;max-width:340px}
   .spin{width:26px;height:26px;margin-top:22px;border-radius:50%;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;animation:sp .8s linear infinite}
@@ -93,7 +93,7 @@
   #slow{position:fixed;left:0;right:0;bottom:calc(30px + env(safe-area-inset-bottom));z-index:2147483001;display:flex;flex-direction:column;align-items:center}
   #slow[hidden]{display:none}
   #slow p{margin:0 0 4px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.25)}
-/* V6.6: màn hình chờ – biểu tượng TLF mới, chữ TLF cách điệu, thanh tải màu thương hiệu (giống trong TLF) */
+/* V6.7: màn hình chờ – logo "Hoa TLF", chữ TLF khối, thanh tải màu bốn cánh hoa (giống trong TLF) */
 #tlfBoot{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#EEF1F7;background:#05070B;font-family:'Be Vietnam Pro',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;transition:opacity .5s ease,transform .5s ease;--tb1:#F26B3A;--tb2:#FF8A5C}
 #tlfBoot.out{opacity:0;transform:scale(1.03);pointer-events:none}
 .tb-bg{position:absolute;inset:0;pointer-events:none;background:radial-gradient(900px 600px at 50% 38%,#121a2b 0%,transparent 62%)}
@@ -103,12 +103,12 @@
 .tb-bg .b3{width:240px;height:240px;left:55%;top:58%;background:#38BDF8;opacity:.12;animation-delay:-6s}
 .tb-bg:after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px;-webkit-mask-image:radial-gradient(circle at 50% 42%,#000,transparent 70%);mask-image:radial-gradient(circle at 50% 42%,#000,transparent 70%)}
 .tb-c{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px;max-width:92vw}
-.tb-icon{width:96px;height:96px;border-radius:24px;filter:drop-shadow(0 18px 34px rgba(255,46,126,.34)) drop-shadow(0 0 26px rgba(255,138,46,.32));animation:tbPulse 2.8s ease-in-out infinite}
+.tb-icon{width:96px;height:96px;border-radius:24px;filter:drop-shadow(0 18px 34px rgba(139,92,246,.42)) drop-shadow(0 0 26px rgba(255,61,127,.28));animation:tbPulse 2.8s ease-in-out infinite}
 .tb-icon svg{display:block;width:100%;height:100%}
-.tb-word{margin:22px 0 2px;height:38px;line-height:0;color:#fff}
+.tb-word{margin:22px 0 2px;height:34px;line-height:0;color:#fff}
 .tb-word svg{display:block;height:100%;width:auto}
 .tb-bar{position:relative;width:136px;height:4px;margin:20px auto 0;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}
-.tb-bar i{position:absolute;top:0;bottom:0;left:-40%;width:40%;border-radius:4px;background:linear-gradient(90deg,#FFB020,#FF5A3C,#FF2E7E);animation:tbBar 1.25s ease-in-out infinite}
+.tb-bar i{position:absolute;top:0;bottom:0;left:-40%;width:40%;border-radius:4px;background:linear-gradient(90deg,#FF8A1F,#FF3D7F,#8B5CF6,#22C3EE);animation:tbBar 1.25s ease-in-out infinite}
 @keyframes tbBar{to{left:100%}}
 .tb-tag{margin:6px 0 0;font-size:13px;color:#8C95A8;letter-spacing:.3px}
 .tb-hi{margin:24px 0 0;font-size:15.5px;font-weight:600;min-height:20px;color:#EEF1F7}
@@ -126,7 +126,7 @@ html.lt-boot .tb-bg .b1{background:#8FB0FF;opacity:.34}
 html.lt-boot .tb-bg .b2{background:#D2C4FF;opacity:.38}
 html.lt-boot .tb-bg .b3{background:var(--tb1);opacity:.12}
 html.lt-boot .tb-bg:after{background-image:radial-gradient(rgba(0,0,0,.055) 1px,transparent 1px)}
-html.lt-boot .tb-icon{filter:drop-shadow(0 16px 30px rgba(255,46,126,.26)) drop-shadow(0 8px 16px rgba(0,0,0,.1))}
+html.lt-boot .tb-icon{filter:drop-shadow(0 16px 30px rgba(91,33,182,.3)) drop-shadow(0 8px 16px rgba(0,0,0,.12))}
 html.lt-boot .tb-word{color:#111114}
 html.lt-boot .tb-bar{background:rgba(0,0,0,.08)}
 html.lt-boot .tb-tag,html.lt-boot .tb-step,html.lt-boot .tb-quote{color:#6E6E73}
@@ -150,8 +150,8 @@ html.lt-boot .tb-quote b{text-shadow:none}
 <div id="boot" class="screen">
   <div id="tlfBoot" role="status" aria-label="TLF đang mở">
     <div class="tb-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
-    <div class="tb-c"><div class="tb-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="tbI66b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB020"/><stop offset=".48" stop-color="#FF5A3C"/><stop offset="1" stop-color="#FF2E7E"/></linearGradient><radialGradient id="tbI66h" cx=".28" cy=".05" r=".9"><stop offset="0" stop-color="#FFF6D6" stop-opacity=".55"/><stop offset=".45" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><linearGradient id="tbI66s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".5"/><stop offset=".35" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".12"/></linearGradient><filter id="tbI66f" x="-20%" y="-30%" width="140%" height="170%"><feDropShadow dx="0" dy="4" stdDeviation="4.5" flood-color="#8A0F3A" flood-opacity=".32"/></filter></defs><rect width="120" height="120" rx="27" fill="url(#tbI66b)"/><rect width="120" height="120" rx="27" fill="url(#tbI66h)"/><rect x=".9" y=".9" width="118.2" height="118.2" rx="26.2" fill="none" stroke="url(#tbI66s)" stroke-width="1.8"/><g transform="translate(15.72 39.50) scale(0.4100)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="21" filter="url(#tbI66f)"><path d="M10 10H64M37 10V90M92 10V90H134M162 90V10H206" stroke="#FFFFFF"/><path d="M162 50L176 63L204 37" stroke="#141826"/></g></svg></div>
-      <div class="tb-word"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 222 108" role="img" aria-label="TLF"><defs><linearGradient id="tbW66" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FFB020"/><stop offset=".55" stop-color="#FF5A3C"/><stop offset="1" stop-color="#FF2E7E"/></linearGradient></defs><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="21"><path d="M10 10H64M37 10V90M92 10V90H134M162 90V10H206" stroke="currentColor"/><path d="M162 50L176 63L204 37" stroke="url(#tbW66)"/></g></svg></div><p class="tb-tag">Công việc · Học tập · Cuộc sống</p><div class="tb-bar" aria-hidden="true"><i></i></div><p class="tb-hi" id="tbHi"></p><p class="tb-step" id="tbStep"></p></div>
+    <div class="tb-c"><div class="tb-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="tbI67b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#251C52"/><stop offset="1" stop-color="#0A0C1D"/></linearGradient><radialGradient id="tbI67h" cx=".3" cy="0" r=".95"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".17"/><stop offset=".6" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><linearGradient id="tbI67p0" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="-46"><stop offset="0" stop-color="#FF8A1F"/><stop offset=".55" stop-color="#FF8A1F"/><stop offset="1" stop-color="#FFC266"/></linearGradient><linearGradient id="tbI67p1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="-46"><stop offset="0" stop-color="#FF3D7F"/><stop offset=".55" stop-color="#FF3D7F"/><stop offset="1" stop-color="#FF9CC0"/></linearGradient><linearGradient id="tbI67p2" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="-46"><stop offset="0" stop-color="#8B5CF6"/><stop offset=".55" stop-color="#8B5CF6"/><stop offset="1" stop-color="#C4B0FF"/></linearGradient><linearGradient id="tbI67p3" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="-46"><stop offset="0" stop-color="#22C3EE"/><stop offset=".55" stop-color="#22C3EE"/><stop offset="1" stop-color="#9BEBFF"/></linearGradient><radialGradient id="tbI67g"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".38" stop-color="#FFFFFF" stop-opacity=".55"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><filter id="tbI67f" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter></defs><rect width="120" height="120" rx="27" fill="url(#tbI67b)"/><rect width="120" height="120" rx="27" fill="url(#tbI67h)"/><g transform="translate(60 60) scale(1.000) translate(-60 -60)"><g filter="url(#tbI67f)" opacity=".55"><path d="M0 0C-13 -5 -21 -22 -12 -37C-5 -48 12 -47 17 -33C21 -20 12 -7 0 0Z" transform="translate(60 60) rotate(14.0) translate(2.0 0) scale(1.000)" fill="url(#tbI67p0)" /><path d="M0 0C-13 -5 -21 -22 -12 -37C-5 -48 12 -47 17 -33C21 -20 12 -7 0 0Z" transform="translate(60 60) rotate(104.0) translate(2.0 0) scale(1.000)" fill="url(#tbI67p1)" /><path d="M0 0C-13 -5 -21 -22 -12 -37C-5 -48 12 -47 17 -33C21 -20 12 -7 0 0Z" transform="translate(60 60) rotate(194.0) translate(2.0 0) scale(1.000)" fill="url(#tbI67p2)" /><path d="M0 0C-13 -5 -21 -22 -12 -37C-5 -48 12 -47 17 -33C21 -20 12 -7 0 0Z" transform="translate(60 60) rotate(284.0) translate(2.0 0) scale(1.000)" fill="url(#tbI67p3)" /></g><g style="isolation:isolate"><path d="M0 0C-13 -5 -21 -22 -12 -37C-5 -48 12 -47 17 -33C21 -20 12 -7 0 0Z" transform="translate(60 60) rotate(14.0) translate(2.0 0) scale(1.000)" fill="url(#tbI67p0)" style="mix-blend-mode:screen"/><path d="M0 0C-13 -5 -21 -22 -12 -37C-5 -48 12 -47 17 -33C21 -20 12 -7 0 0Z" transform="translate(60 60) rotate(104.0) translate(2.0 0) scale(1.000)" fill="url(#tbI67p1)" style="mix-blend-mode:screen"/><path d="M0 0C-13 -5 -21 -22 -12 -37C-5 -48 12 -47 17 -33C21 -20 12 -7 0 0Z" transform="translate(60 60) rotate(194.0) translate(2.0 0) scale(1.000)" fill="url(#tbI67p2)" style="mix-blend-mode:screen"/><path d="M0 0C-13 -5 -21 -22 -12 -37C-5 -48 12 -47 17 -33C21 -20 12 -7 0 0Z" transform="translate(60 60) rotate(284.0) translate(2.0 0) scale(1.000)" fill="url(#tbI67p3)" style="mix-blend-mode:screen"/></g><circle cx="60" cy="60" r="14" fill="url(#tbI67g)"/><path d="M60.00 52.00Q62.24 57.76 68.00 60.00Q62.24 62.24 60.00 68.00Q57.76 62.24 52.00 60.00Q57.76 57.76 60.00 52.00Z" fill="#FFFFFF"/></g><rect x=".75" y=".75" width="118.5" height="118.5" rx="26.4" fill="none" stroke="#FFFFFF" stroke-opacity=".12" stroke-width="1.5"/></svg></div>
+      <div class="tb-word"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 116" role="img" aria-label="TLF"><path d="M8 8H86A12 12 0 0 1 86 32H59V104A12 12 0 0 1 35 104V32H8A12 12 0 0 1 8 8ZM108 20A12 12 0 0 1 132 20V84H168A12 12 0 0 1 168 108H120A12 12 0 0 1 108 96ZM186 20A12 12 0 0 1 198 8H252A12 12 0 0 1 252 32H210V46H242A12 12 0 0 1 242 70H210V104A12 12 0 0 1 186 104Z" fill="currentColor"/></svg></div><p class="tb-tag">Công việc · Học tập · Cuộc sống</p><div class="tb-bar" aria-hidden="true"><i></i></div><p class="tb-hi" id="tbHi"></p><p class="tb-step" id="tbStep"></p></div>
     <p class="tb-quote" id="tbQuote"></p></div>
   <div class="slow" id="slow" hidden><p>Mạng hơi chậm, TLF vẫn đang mở…</p><button class="ghost" onclick="reloadApp()">Thử lại</button></div>
 </div>
@@ -207,8 +207,206 @@ html.lt-boot .tb-quote b{text-shadow:none}
 </div>
 
 <div id="sa"></div>
-<iframe id="app" title="TLF" allow="clipboard-read; clipboard-write; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<iframe id="app" title="TLF" allow="camera; microphone; autoplay; clipboard-read; clipboard-write; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
 
+<script>
+/* ================= V6.7: máy ảnh Locket ngay trong app (TLFCam) =================
+   Khung vuông bo góc kiểu Locket, máy ảnh trước / sau, đèn (nếu máy có), chạm để chụp, giữ để quay video tối đa 15 giây, chọn từ Thư viện.
+   Cùng một đoạn mã chạy ở hai nơi: trong TLF (khi trình duyệt cho phép dùng máy ảnh trong khung) và trong app iPhone (trang GitHub
+   bọc ngoài TLF – Google không cho trang Apps Script mở máy ảnh, nên app iPhone mở máy ảnh rồi gửi ảnh / video vào TLF).
+   TLFCam.open({ mode: 'photo' | 'video', facing: 'environment' | 'user', maxS }) → Promise<{ kind, blob, mime, name, dur, w, h } | null> */
+(function () {
+  'use strict';
+  if (window.TLFCam) return;
+  var CSS = '.tc-ov{position:fixed;inset:0;z-index:2147483600;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:max(12px,env(safe-area-inset-top)) 14px max(16px,env(safe-area-inset-bottom));font-family:-apple-system,BlinkMacSystemFont,"Be Vietnam Pro","Segoe UI",Roboto,Arial,sans-serif;-webkit-user-select:none;user-select:none;touch-action:manipulation;animation:tcIn .22s ease-out}' +
+    '@keyframes tcIn{from{opacity:0;transform:scale(1.02)}to{opacity:1;transform:none}}.tc-ov [hidden]{display:none!important}' +
+    '.tc-top{position:absolute;left:0;right:0;top:max(10px,env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;padding:0 16px}' +
+    '.tc-btn{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;font-size:20px;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
+    '.tc-btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}' +
+    '.tc-btn.on{background:#FFD60A;color:#000}' +
+    '.tc-title{font-weight:800;font-size:17px;letter-spacing:.2px;display:flex;align-items:center;gap:8px}' +
+    '.tc-title i{width:8px;height:8px;border-radius:50%;background:#FF3B30;box-shadow:0 0 0 4px rgba(255,59,48,.25)}' +
+    '.tc-vf{position:relative;width:min(92vw,calc(100dvh - 300px),560px);aspect-ratio:1/1;border-radius:clamp(30px,10vw,52px);overflow:hidden;background:#111;box-shadow:0 0 0 1px rgba(255,255,255,.08) inset}' +
+    '.tc-vf video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#111}' +
+    '.tc-vf.mirror video{transform:scaleX(-1)}' +
+    '.tc-msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;font-size:15px;line-height:1.5;color:rgba(255,255,255,.86)}' +
+    '.tc-msg:empty{display:none}.tc-msg b{font-size:17px;color:#fff}' +
+    '.tc-spin{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.2);border-top-color:#fff;animation:tcSpin .8s linear infinite}@keyframes tcSpin{to{transform:rotate(360deg)}}' +
+    '.tc-fx{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}.tc-fx.go{animation:tcFx .35s ease-out}@keyframes tcFx{0%{opacity:.85}100%{opacity:0}}' +
+    '.tc-rec{position:absolute;top:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:7px;padding:6px 12px;border-radius:99px;background:rgba(0,0,0,.55);font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}' +
+    '.tc-rec i{width:9px;height:9px;border-radius:50%;background:#FF3B30;animation:tcBlink 1s infinite}@keyframes tcBlink{50%{opacity:.25}}' +
+    '.tc-hint{margin:0;font-size:13px;color:rgba(255,255,255,.66);text-align:center;min-height:18px}' +
+    '.tc-ctl{width:min(92vw,560px);display:flex;align-items:center;justify-content:space-between;padding:0 10px}' +
+    '.tc-side{width:52px;height:52px;border-radius:16px;border:0;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;cursor:pointer;position:relative;overflow:hidden}' +
+    '.tc-side svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}' +
+    '.tc-side input{position:absolute;inset:0;opacity:0;cursor:pointer}' +
+    '.tc-shut{position:relative;width:88px;height:88px;border-radius:50%;border:0;background:transparent;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:none}' +
+    '.tc-shut svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}' +
+    '.tc-shut .rg{fill:none;stroke:#FFD60A;stroke-width:5}' +
+    '.tc-shut .pg{fill:none;stroke:#FF3B30;stroke-width:5;stroke-linecap:round;stroke-dasharray:258;stroke-dashoffset:258}' +
+    '.tc-shut b{position:absolute;inset:12px;border-radius:50%;background:#fff;transition:transform .15s,border-radius .2s,background .2s}' +
+    '.tc-shut:active b{transform:scale(.9)}' +
+    '.tc-ov.vid .tc-shut b{background:#FF3B30}' +
+    '.tc-ov.rec .tc-shut b{inset:27px;border-radius:9px;background:#FF3B30}' +
+    '.tc-mode{display:flex;gap:6px;padding:4px;border-radius:99px;background:rgba(255,255,255,.1)}' +
+    '.tc-mode button{border:0;background:transparent;color:rgba(255,255,255,.7);font-weight:800;font-size:12.5px;letter-spacing:.6px;padding:7px 14px;border-radius:99px;cursor:pointer}' +
+    '.tc-mode button.on{background:#fff;color:#000}' +
+    '.tc-ov.rec .tc-mode,.tc-ov.rec .tc-side,.tc-ov.rec .tc-top .tc-btn{visibility:hidden}' +
+    '@media (prefers-reduced-motion:reduce){.tc-ov,.tc-fx.go{animation:none}}';
+  var ICO = {
+    x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    flip: '<svg viewBox="0 0 24 24"><path d="M4 9a8 8 0 0 1 14.2-3.2L20 8M20 4v4h-4"/><path d="M20 15a8 8 0 0 1-14.2 3.2L4 16M4 20v-4h4"/></svg>',
+    gal: '<svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 16l-5-5-8.5 8.5"/></svg>',
+    flash: '<svg viewBox="0 0 24 24"><path d="M13 2.5L5 13.5h6l-1 8 8-11h-6l1-8z"/></svg>'
+  };
+  /** elapsed time for recording: the monotonic clock (a wrong or frozen wall clock cannot make a video look 0 s long) */
+  function now() { return window.performance && performance.now ? performance.now() : Date.now(); }
+  function supported() { return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia); }
+  function pickMime() {
+    if (!window.MediaRecorder || !MediaRecorder.isTypeSupported) return '';
+    var c = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
+    for (var i = 0; i < c.length; i++) { try { if (MediaRecorder.isTypeSupported(c[i])) return c[i]; } catch (e) { /* next */ } }
+    return '';
+  }
+  function stamp() { var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds()); }
+  function store(k, v) { try { if (v == null) return localStorage.getItem(k) || ''; localStorage.setItem(k, v); } catch (e) { /* private mode */ } return ''; }
+  var busy = false;
+  function open(opt) {
+    opt = opt || {};
+    if (busy) return Promise.resolve(null);
+    busy = true;
+    if (!document.getElementById('tcCss')) { var st = document.createElement('style'); st.id = 'tcCss'; st.textContent = CSS; document.head.appendChild(st); }
+    var maxS = Math.max(3, Math.min(30, Number(opt.maxS) || 15));
+    var facing = opt.facing || store('tlf-cam-facing') || 'environment';
+    var mode = opt.mode === 'video' ? 'video' : 'photo';
+    var ov = document.createElement('div');
+    ov.className = 'tc-ov' + (mode === 'video' ? ' vid' : '');
+    ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Máy ảnh');
+    ov.innerHTML = '<div class="tc-top"><button type="button" class="tc-btn tc-x" aria-label="Đóng máy ảnh">' + ICO.x + '</button><div class="tc-title">Locket</div><button type="button" class="tc-btn tc-flash" aria-label="Đèn" hidden>' + ICO.flash + '</button></div>' +
+      '<div class="tc-vf"><video playsinline muted autoplay></video><div class="tc-msg"><span class="tc-spin"></span></div><div class="tc-rec" hidden><i></i><span>0:00</span></div><div class="tc-fx"></div></div>' +
+      '<p class="tc-hint"></p>' +
+      '<div class="tc-ctl"><label class="tc-side" aria-label="Chọn từ thư viện">' + ICO.gal + '<input type="file" accept="image/*,video/*"></label>' +
+      '<button type="button" class="tc-shut" aria-label="Chụp"><svg viewBox="0 0 88 88"><circle class="rg" cx="44" cy="44" r="41"/><circle class="pg" cx="44" cy="44" r="41"/></svg><b></b></button>' +
+      '<button type="button" class="tc-side tc-flip" aria-label="Đổi máy ảnh trước / sau">' + ICO.flip + '</button></div>' +
+      '<div class="tc-mode" role="tablist"><button type="button" data-m="photo">ẢNH</button><button type="button" data-m="video">VIDEO</button></div>';
+    document.body.appendChild(ov);
+    var q = function (s) { return ov.querySelector(s); };
+    var video = q('video'), vf = q('.tc-vf'), msg = q('.tc-msg'), hint = q('.tc-hint'), shut = q('.tc-shut'), pg = q('.pg'), recBox = q('.tc-rec'), recTxt = q('.tc-rec span'), flashBtn = q('.tc-flash');
+    var stream = null, rec = null, chunks = [], t0 = 0, raf = 0, holdT = 0, done = false, torch = false, gen = 0, wantAudio = opt.audio !== false;   // like Locket: camera + microphone at once, so holding the shutter records with sound (no microphone → silent video)
+    var canRec = !!pickMime() || !!window.MediaRecorder;
+    var setHint = function () { hint.textContent = !canRec ? 'Chạm để chụp' : mode === 'video' ? 'Chạm để bắt đầu / dừng quay · tối đa ' + maxS + ' giây' : 'Chạm để chụp · giữ để quay video'; };
+    var setMode = function (m, first) { if (rec) return; mode = m; ov.classList.toggle('vid', m === 'video'); [].forEach.call(ov.querySelectorAll('.tc-mode button'), function (b) { b.classList.toggle('on', b.dataset.m === m); }); setHint(); if (!first && m === 'video' && stream && !hasAudio()) { wantAudio = true; start(); } };
+    if (!canRec) q('.tc-mode').hidden = true;
+    var hasAudio = function () { return !!(stream && stream.getAudioTracks().length); };
+    var stopTracks = function () { if (stream) stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) { /* ignore */ } }); stream = null; };
+    var finish = function (res) {
+      if (done) return; done = true;
+      cancelAnimationFrame(raf); clearTimeout(holdT);
+      try { if (rec && rec.state !== 'inactive') rec.stop(); } catch (e) { /* ignore */ }
+      stopTracks();
+      document.removeEventListener('keydown', onKey, true);
+      ov.style.transition = 'opacity .18s'; ov.style.opacity = '0';
+      setTimeout(function () { ov.remove(); busy = false; }, 190);
+      resolveIt(res || null);
+    };
+    var resolveIt = null;
+    var p = new Promise(function (r) { resolveIt = r; });
+    var onKey = function (e) { if (e.key === 'Escape') { e.preventDefault(); finish(null); } else if ((e.key === ' ' || e.key === 'Enter') && !rec) { e.preventDefault(); snap(); } };
+    document.addEventListener('keydown', onKey, true);
+    function showErr(e) {
+      var n = e && e.name;
+      msg.innerHTML = n === 'NotAllowedError' || n === 'SecurityError'
+        ? '<b>Chưa được dùng máy ảnh</b><span>Cho phép máy ảnh khi được hỏi (iPhone: Cài đặt → Safari → Máy ảnh → Cho phép), hoặc chọn ảnh từ Thư viện ↙</span>'
+        : n === 'NotFoundError' || n === 'OverconstrainedError' ? '<b>Không tìm thấy máy ảnh</b><span>Chọn ảnh hoặc video từ Thư viện ↙</span>'
+        : '<b>Không mở được máy ảnh</b><span>' + String((e && e.message) || '').slice(0, 120) + '</span>';
+    }
+    function start() {
+      var my = ++gen;
+      stopTracks();
+      msg.innerHTML = '<span class="tc-spin"></span>';
+      vf.classList.toggle('mirror', facing === 'user');
+      var want = { video: { facingMode: { ideal: facing }, width: { ideal: 1920 }, height: { ideal: 1920 } }, audio: wantAudio };
+      navigator.mediaDevices.getUserMedia(want).catch(function (e) {
+        if (want.audio) { want.audio = false; return navigator.mediaDevices.getUserMedia(want); }   // no microphone: video without sound
+        throw e;
+      }).then(function (s) {
+        if (done || my !== gen) { s.getTracks().forEach(function (t) { t.stop(); }); return; }
+        stream = s; video.srcObject = s; msg.innerHTML = '';
+        var pl = video.play(); if (pl && pl.catch) pl.catch(function () { /* muted autoplay */ });
+        var tr = s.getVideoTracks()[0], caps = tr && tr.getCapabilities ? tr.getCapabilities() : {};
+        flashBtn.hidden = !caps.torch; torch = false; flashBtn.classList.remove('on');
+      }).catch(function (e) { if (!done && my === gen) showErr(e); });
+    }
+    function flashFx() { var fx = q('.tc-fx'); fx.classList.remove('go'); void fx.offsetWidth; fx.classList.add('go'); }
+    function snap() {
+      if (!stream || !video.videoWidth) return;
+      var w = video.videoWidth, h = video.videoHeight, side = Math.min(w, h), out = Math.min(side, 1440), c = document.createElement('canvas');
+      c.width = c.height = out;
+      var g = c.getContext('2d');
+      if (facing === 'user') { g.translate(out, 0); g.scale(-1, 1); }
+      g.drawImage(video, (w - side) / 2, (h - side) / 2, side, side, 0, 0, out, out);
+      flashFx();
+      try { video.pause(); } catch (e) { /* freeze frame */ }
+      c.toBlob(function (b) { if (b) finish({ kind: 'image', blob: b, mime: 'image/jpeg', name: 'locket-' + stamp() + '.jpg', w: out, h: out }); else finish(null); }, 'image/jpeg', 0.9);
+    }
+    function recStart() {
+      if (!stream || rec) return;
+      var mime = pickMime(), opts = { videoBitsPerSecond: 2500000 };
+      if (mime) opts.mimeType = mime;
+      try { rec = new MediaRecorder(stream, opts); } catch (e) { try { rec = new MediaRecorder(stream); } catch (e2) { rec = null; hint.textContent = 'Máy này chưa quay được video trong app – hãy chụp ảnh.'; return; } }
+      chunks = [];
+      rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+      rec.onstop = function () {
+        var dur = (now() - t0) / 1000, type = (rec && rec.mimeType) || mime || 'video/mp4', b = new Blob(chunks, { type: type.split(';')[0] });
+        var ext = /mp4/.test(type) ? 'mp4' : /webm/.test(type) ? 'webm' : /quicktime/.test(type) ? 'mov' : 'mp4';
+        rec = null; ov.classList.remove('rec'); recBox.hidden = true;
+        if (b.size < 1000 || dur < 0.6) { hint.textContent = 'Giữ lâu hơn một chút để quay video.'; setTimeout(setHint, 1800); pg.style.strokeDashoffset = 258; return; }
+        finish({ kind: 'video', blob: b, mime: b.type, name: 'locket-' + stamp() + '.' + ext, dur: Math.round(dur * 10) / 10 });
+      };
+      t0 = now(); rec.start(250);
+      ov.classList.add('rec'); recBox.hidden = false;
+      var tick = function () {
+        var s = (now() - t0) / 1000;
+        pg.style.strokeDashoffset = String(258 * (1 - Math.min(1, s / maxS)));
+        recTxt.textContent = '0:' + ('0' + Math.floor(s)).slice(-2);
+        if (s >= maxS) { recStop(); return; }
+        raf = requestAnimationFrame(tick);
+      };
+      tick();
+    }
+    function recStop() { cancelAnimationFrame(raf); try { if (rec && rec.state !== 'inactive') rec.stop(); } catch (e) { /* ignore */ } }
+    shut.addEventListener('pointerdown', function (e) {
+      e.preventDefault();
+      if (!stream) return;
+      if (mode === 'video') { if (rec) recStop(); else recStart(); return; }
+      holdT = canRec ? setTimeout(function () { holdT = 0; recStart(); }, 380) : -1;   // -1: this phone cannot record, a tap is always a photo
+    });
+    var up = function () {
+      if (mode === 'video') return;
+      if (holdT) { if (holdT > 0) clearTimeout(holdT); holdT = 0; snap(); return; }
+      if (rec) recStop();
+    };
+    shut.addEventListener('pointerup', up);
+    shut.addEventListener('pointercancel', function () { if (holdT) { if (holdT > 0) clearTimeout(holdT); holdT = 0; } if (rec) recStop(); });
+    shut.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    q('.tc-x').addEventListener('click', function () { finish(null); });
+    q('.tc-flip').addEventListener('click', function () { if (rec) return; facing = facing === 'user' ? 'environment' : 'user'; store('tlf-cam-facing', facing); start(); });
+    flashBtn.addEventListener('click', function () {
+      var tr = stream && stream.getVideoTracks()[0]; if (!tr) return; torch = !torch;
+      tr.applyConstraints({ advanced: [{ torch: torch }] }).then(function () { flashBtn.classList.toggle('on', torch); }, function () { torch = false; flashBtn.hidden = true; });
+    });
+    [].forEach.call(ov.querySelectorAll('.tc-mode button'), function (b) { b.addEventListener('click', function () { setMode(b.dataset.m); }); });
+    q('.tc-side input').addEventListener('change', function (e) {
+      var f = e.target.files && e.target.files[0]; if (!f) return;
+      finish({ kind: /^video\//.test(f.type || '') || /\.(mov|mp4|m4v|webm)$/i.test(f.name || '') ? 'video' : 'image', blob: f, mime: f.type || '', name: f.name || ('locket-' + stamp()), picked: true });
+    });
+    setMode(mode, true);
+    if (!supported()) showErr({ name: 'NotFoundError' }); else start();
+    return p;
+  }
+  window.TLFCam = { open: open, supported: supported, version: '6.7' };
+})();
+</script>
 <script>
 (function () {
   'use strict';
@@ -297,18 +495,38 @@ html.lt-boot .tb-quote b{text-shadow:none}
       // V6.4.3: colours and first name for the start screen next time (checked: colours only, a short plain name)
       var C = /^(#[0-9a-fA-F]{3,8}|rgb\(\d{1,3}, ?\d{1,3}, ?\d{1,3}\))$/, p1 = String(d.p || ''), p2 = String(d.p2 || ''), nm = String(d.name || '').replace(/[<>&"'\u0000-\u001f]/g, '').slice(0, 30);
       if (C.test(p1) && C.test(p2)) store('tlf-boot', JSON.stringify({ p: p1, p2: p2, name: nm }));
-    } else if (d.type === 'ui') {
-      tlfWin = e.source; tlfOrigin = e.origin; sendInsets();
+    } else if (d.type === 'ui' || d.type === 'caps?') {
+      tlfWin = e.source; tlfOrigin = e.origin; sendInsets(); sendCaps(e.source, e.origin);
+      if (d.type === 'caps?') return;
       // iPhone (full-screen app): Google's page inside the frame can come out shorter than the screen
       // (by the status-bar height). TLF tells us the height it really got; grow the frame by the difference.
       var h = Number(d.h);
       if (h > 0) { var gap = screenH() - h; if (Math.abs(gap) > 1 && Math.abs(gap) <= 160) { extra = Math.max(0, Math.min(160, extra + gap)); sizeFrame(); } }
+    } else if (d.type === 'cam-open') {
+      openCam(e.source, e.origin, d);
     } else if (d.type === 'hello') {
       var s = null; try { s = JSON.parse(read(KEY_TOKEN) || 'null'); } catch (x) {}
       var ok = s && s.t && Number(s.exp) > Date.now();
       if (e.source) e.source.postMessage({ tlf: 1, type: 'restore', token: ok ? s.t : '', exp: ok ? s.exp : 0 }, e.origin);
     }
   });
+  // V6.7 Locket camera: TLF (in the frame) asks, the app opens its own camera screen and sends the photo / video back to TLF only
+  function sendCaps(win, origin) { try { win.postMessage({ tlf: 1, type: 'caps', cam: window.TLFCam && TLFCam.supported() ? 1 : 0, v: '6.7' }, origin); } catch (x) {} }
+  function openCam(win, origin, d) {
+    var id = d.id, say = function (m) { try { win.postMessage(m, origin); } catch (x) {} };
+    if (!window.TLFCam || !TLFCam.supported()) { say({ tlf: 1, type: 'cam-error', id: id, msg: 'Máy này chưa mở được máy ảnh trong app – hãy chọn ảnh từ Thư viện.' }); return; }
+    var meta = $('themeColor'), was = meta ? meta.content : '', bg = document.documentElement.style.backgroundColor;
+    if (meta) meta.content = '#000000'; document.documentElement.style.backgroundColor = '#000';
+    TLFCam.open({ mode: d.mode === 'video' ? 'video' : 'photo', maxS: Math.max(3, Math.min(30, Number(d.maxS) || 15)) }).then(function (r) {
+      var m2 = $('themeColor'); if (m2 && was) m2.content = was; document.documentElement.style.backgroundColor = bg;
+      if (!r || !r.blob) { say({ tlf: 1, type: 'cam-cancel', id: id }); return; }
+      if (r.blob.size > 40 * 1048576) { say({ tlf: 1, type: 'cam-error', id: id, msg: 'Tệp quá lớn (tối đa 40 MB).' }); return; }
+      var fr = new FileReader();
+      fr.onload = function () { var buf = fr.result; try { win.postMessage({ tlf: 1, type: 'cam-result', id: id, kind: r.kind, mime: r.mime || r.blob.type || '', name: r.name || '', dur: r.dur || 0, buf: buf }, origin, [buf]); } catch (x) { say({ tlf: 1, type: 'cam-error', id: id, msg: 'Không gửi được ảnh vào TLF.' }); } };
+      fr.onerror = function () { say({ tlf: 1, type: 'cam-error', id: id, msg: 'Không đọc được ảnh.' }); };
+      fr.readAsArrayBuffer(r.blob);
+    });
+  }
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
   sizeFrame();
   loadConfig(function () { start(false); });
