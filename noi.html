@@ -3,46 +3,55 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TLF · Luyện nói</title>
+<title>TLF · Micro</title>
 <link rel="icon" href="favicon-32.png">
 <style>
-:root{color-scheme:light dark;--bg:#FFF6EF;--tx:#1B1B1F;--mu:#77747C;--c:#EA580C}
-@media (prefers-color-scheme:dark){:root{--bg:#17151E;--tx:#F3F1F6;--mu:#A19DAA}}
+:root{color-scheme:light dark;--bg:#F6F7FC;--tx:#15172B;--mu:#676C84;--card:#fff;--a:#5B5BF0;--b:#D946EF;--ok:#0EA371}
+@media (prefers-color-scheme:dark){:root{--bg:#0E1020;--tx:#F2F3FB;--mu:#A2A7C3;--card:#191C33;--a:#8B8BFF;--b:#E879F9;--ok:#34D399}}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:22px;background:radial-gradient(420px 300px at 80% -10%,rgba(251,146,60,.35),transparent),var(--bg);color:var(--tx);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;text-align:center}
-.m{position:relative;width:116px;height:116px;border-radius:50%;border:0;color:#fff;background:linear-gradient(145deg,#FB923C,#EA580C);box-shadow:0 16px 36px rgba(234,88,12,.35);display:flex;align-items:center;justify-content:center}
-.m svg{width:48px;height:48px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.m i{position:absolute;inset:0;border-radius:50%;background:#FB923C;opacity:0}
-.on .m i{animation:r 1.5s ease-out infinite}.on .m i+i{animation-delay:.5s}
-@keyframes r{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.7);opacity:0}}
-h1{margin:0;font-size:21px}p{margin:0;color:var(--mu);max-width:290px}#h{min-height:1.5em;font-size:19px;font-weight:600;color:var(--tx)}
-@media (prefers-reduced-motion:reduce){.on .m i{animation:none;opacity:.25}}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:22px;background:radial-gradient(420px 280px at 50% -12%,color-mix(in srgb,var(--a) 26%,transparent),transparent),var(--bg);color:var(--tx);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;text-align:center}
+.m{position:relative;width:112px;height:112px;border-radius:50%;color:#fff;background:linear-gradient(145deg,var(--a),var(--b));display:flex;align-items:center;justify-content:center;box-shadow:0 18px 40px color-mix(in srgb,var(--a) 40%,transparent)}
+.m svg{width:46px;height:46px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.m i{position:absolute;inset:0;border-radius:50%;background:var(--a);opacity:.22;z-index:-1;transform:scale(calc(1 + var(--l,0)*.85));transition:transform .1s linear}
+.m i+i{background:var(--b);opacity:.16;transform:scale(calc(1 + var(--l,0)*1.35))}
+h1{margin:6px 0 0;font-size:21px}p{margin:0;color:var(--mu);max-width:300px;font-size:15px}
+#w{display:flex;flex-wrap:wrap;gap:4px 8px;justify-content:center;max-width:330px;min-height:30px;font-size:20px;font-weight:650;color:var(--mu)}
+#w b{font-weight:inherit;transition:color .2s}#w b.on{color:var(--tx)}#w b.done{color:var(--ok)}
 </style>
 </head>
 <body>
-<div class="m" aria-hidden="true"><i></i><i></i><svg viewBox="0 0 24 24"><rect x="8.8" y="2.8" width="6.4" height="11.4" rx="3.2"/><path d="M5.2 11.2a6.8 6.8 0 0 0 13.6 0M12 18v3.2M8.8 21.2h6.4"/></svg></div>
-<h1 id="t">Đang nối với TLF…</h1>
-<div id="h" aria-live="polite"></div>
-<p id="s">Để cửa sổ nhỏ này mở trong lúc luyện nói. Lần đầu trình duyệt sẽ hỏi quyền micro, hãy chọn Cho phép.</p>
-<script src="mic.js"></script>
+<div class="m" id="m" aria-hidden="true"><i></i><i></i><svg viewBox="0 0 24 24"><rect x="8.8" y="2.8" width="6.4" height="11.4" rx="3.2"/><path d="M5.2 11.2a6.8 6.8 0 0 0 13.6 0M12 18v3.2M8.8 21.2h6.4"/></svg></div>
+<h1 id="t" aria-live="polite">Đang nối với TLF…</h1>
+<div id="w"></div>
+<p id="s">Cứ để cửa sổ nhỏ này mở và quay lại TLF. Lần đầu trình duyệt sẽ hỏi quyền micro, bạn chọn Cho phép.</p>
+<script src="mic.js?v=700"></script>
 <script>
 (function () {
   'use strict';
   // TLF (trang Apps Script) mở cửa sổ này vì trang đó không được dùng micro. Chỉ nhận lệnh từ khung của Apps Script và chỉ trả lời cho khung đó.
-  var OK = /^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)*\.googleusercontent\.com$/, $ = function (i) { return document.getElementById(i); }, set = function (t, on) { $('t').textContent = t; document.body.className = on ? 'on' : ''; };
-  if (!window.opener) { set('Mở từ TLF nhé'); $('s').textContent = 'Trang này chỉ dùng khi bạn bấm nút micro trong mục Tự học của TLF.'; return; }
+  var OK = /^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)*\.googleusercontent\.com$/, $ = function (i) { return document.getElementById(i); }, t = function (x) { $('t').textContent = x; }, one = [];
+  if (!window.opener) { t('Mở từ TLF nhé'); $('s').textContent = 'Trang này chỉ dùng khi bạn bấm nút micro trong mục Tự học của TLF.'; return; }
+  var MSG = { denied: 'Micro đang bị chặn', nomic: 'Máy chưa có micro', inuse: 'Micro đang bận', engine: 'Chưa tải được bộ nghe', nospeech: 'Chưa nghe thấy gì', mute: 'Micro không có tiếng', cancel: 'Sẵn sàng' };
+  function words(set) { $('w').textContent = ''; one = (set || []).slice(0, 16).map(function (w) { var b = document.createElement('b'); b.textContent = w.w === '*' ? '…' : String(w.w || '').slice(0, 24); $('w').appendChild(b); return b; }); }
   window.addEventListener('message', function (e) {
     var d = e.data || {}; if (!d || d.tlf !== 1 || e.source !== window.opener || !OK.test(e.origin)) return;
+    if (d.type === 'mic-hear') words(d.sets && d.sets.length === 1 ? d.sets[0] : []);
     TLFMic.handle(d, function (m, tr) {
-      if (m.type === 'mic-state') { if (m.s === 'ready') { set('Bạn nói đi', 1); $('h').textContent = ''; } else if (m.s === 'part') $('h').textContent = m.text; }
-      else if (m.type === 'mic-result') { set('Đã nghe xong'); $('h').textContent = m.alts[0] || ''; }
-      else if (m.type === 'mic-error') set(m.code === 'denied' ? 'Chưa có quyền micro' : 'Chưa nghe rõ, thử lại nhé');
-      else set('Xong');
+      if (m.type === 'mic-state') {
+        if (m.s === 'load') t('Đang tải bộ nghe (chỉ lần đầu)…'); else if (m.s === 'open') t('Đang mở micro…'); else if (m.s === 'ready') t('Bạn nói đi');
+        else if (m.s === 'level') $('m').style.setProperty('--l', (m.d && m.d.v) || 0); else if (m.s === 'at') one.forEach(function (b, i) { b.className = i < m.d.word || m.d.end ? 'done' : i === m.d.word ? 'on' : ''; });
+        else if (m.s === 'think') t('Đang chấm…'); else if (m.s === 'part') { words([]); $('w').textContent = m.text || ''; }
+      } else {
+        $('m').style.setProperty('--l', 0);
+        if (m.type === 'mic-error') { t(MSG[m.code] || 'Chưa nghe rõ, thử lại nhé'); if (m.code === 'denied') $('s').textContent = 'Bấm vào biểu tượng ổ khóa hoặc micro cạnh thanh địa chỉ của cửa sổ này, cho phép Micro rồi thử lại.'; }
+        else if (m.type !== 'mic-tai') t(m.r && m.r.why === 'nospeech' ? MSG.nospeech : 'Xong, xem kết quả trong TLF');
+      }
       try { window.opener.postMessage(m, e.origin, tr || []); } catch (x) {}
     });
   });
-  try { window.opener.postMessage({ tlf: 1, type: 'noi-ready' }, '*'); } catch (x) {}
-  set('Sẵn sàng');
+  try { window.opener.postMessage({ tlf: 1, type: 'noi-ready', ver: 700 }, '*'); } catch (x) {}
+  if (TLFMic.load) TLFMic.load().catch(function () {});
+  t('Sẵn sàng');
 })();
 </script>
 </body>

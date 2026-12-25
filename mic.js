@@ -1,6 +1,6 @@
-/* TLF V6.8 – micro cho phần Luyện nói (dùng chung cho app iPhone và cửa sổ noi.html trên máy tính).
-   TLFMic.listen: nhận giọng nói của trình duyệt → chữ. TLFMic.record: ghi âm để tự nghe lại. TLFMic.pitch: đường thanh điệu.
-   Âm thanh chỉ được gửi về khung TLF đang mở, không lưu ở đâu cả. */
+/* TLF V7.0 – micro cho phần Luyện nói (dùng chung cho app iPhone và cửa sổ noi.html trên máy tính).
+   TLFMic.hear: bộ nghe riêng của TLF (thư mục tai/) chấm từng âm ngay trên máy, không gửi giọng nói đi đâu.
+   TLFMic.listen: bộ nhận giọng của trình duyệt (chỉ dùng khi chưa có thư mục tai/). TLFMic.record: ghi âm để tự nghe lại. TLFMic.pitch: đường thanh điệu. */
 (function () {
   'use strict';
   if (window.TLFMic) return;
@@ -76,14 +76,72 @@
       });
     });
   }
+  /* ---------- bộ nghe riêng: micro → tai/tai.js (chạy trong luồng phụ) ---------- */
+  var VER = 700, here = (function () { try { return document.currentScript.src.replace(/[^/]*$/, ''); } catch (x) { return ''; } })(), W = null, wOk = 0, wP = null, wErr = '', job = null, jid = 0;
+  function route(m) { if (m.k === 'load') { if (m.ok) wOk = 1; else wErr = m.msg || 'load'; if (wP) { var q = wP; if (m.ok) q.ok(m); else { wP = null; q.no(err('engine')); } } return; } if (job && m.id === job.id) job.on(m.k, m.d || {}); }
+  var DIR = '', dP = null;
+  /** the five files sit in the folder tai/ or, when they were uploaded without the folder, right beside the app */
+  function dir() {
+    if (DIR) return Promise.resolve(DIR); if (dP) return dP; var has = function (d) { return fetch(d + 'tai.js?v=' + VER, { method: 'HEAD' }).then(function (r) { return r.ok; }); }, keep = '';
+    dP = has(here + 'tai/').then(function (y) { return y ? here + 'tai/' : has(here).then(function (z) { return z ? here : ''; }); }).then(function (d) { if (d) { try { localStorage.setItem('tlf-tai-dir', d); } catch (x) {} } return d; }, function () { try { keep = localStorage.getItem('tlf-tai-dir') || ''; } catch (x) {} return keep; }).then(function (d) { DIR = d; dP = null; return d || here + 'tai/'; });
+    return dP;
+  }
+  /** starts the listener once; the first time it downloads about 3.5 MB and keeps it */
+  function load() {
+    if (wP) return wP.p; var h = {}; h.p = new Promise(function (ok, no) { h.ok = ok; h.no = no; }); wP = h; h.p.catch(function () {});
+    dir().then(function (D) { var ask = { k: 'load', dir: D, ver: VER }, plain = function () { var s = document.createElement('script'); s.src = D + 'tai.js?v=' + VER; s.onload = function () { var d = window.TLFTai.Desk(route); W = { postMessage: d }; d(ask); }; s.onerror = function () { wErr = 'tai.js'; wP = null; h.no(err('engine')); }; document.head.appendChild(s); };
+    try { var w = new Worker(D + 'tai.js?v=' + VER), alive = false; w.onmessage = function (e) { alive = true; route(e.data || {}); }; w.onerror = function (e) { if (e && e.preventDefault) e.preventDefault(); if (alive) { wErr = 'worker'; W = null; wP = null; wOk = 0; if (job) job.on('end', { why: 'engine' }); } else { try { w.terminate(); } catch (x) {} plain(); } }; W = w; w.postMessage(ask); } catch (x) { plain(); } });
+    return h.p;
+  }
+  var CODES = { NotAllowedError: 'denied', SecurityError: 'denied', PermissionDeniedError: 'denied', NotFoundError: 'nomic', DevicesNotFoundError: 'nomic', NotReadableError: 'inuse', TrackStartError: 'inuse', AbortError: 'inuse' };
+  function sess(t) { try { if (navigator.audioSession) navigator.audioSession.type = t; } catch (x) {} }
+  var PROC = 'class P extends AudioWorkletProcessor{constructor(){super();this.b=new Float32Array(1920);this.n=0}process(i){const c=i[0]&&i[0][0];if(c)for(let k=0;k<c.length;k++){this.b[this.n++]=c[k];if(this.n===1920){this.port.postMessage(this.b,[this.b.buffer]);this.b=new Float32Array(1920);this.n=0}}return true}}registerProcessor("tlf-mic",P)';
+  /** opens the microphone and hands over blocks of sound; first block = really listening */
+  function tap(onBlock) {
+    if (!gum || !AC) return Promise.reject(err('unsupported')); sess('play-and-record');
+    var ask = function (a) { return navigator.mediaDevices.getUserMedia({ audio: a }); };
+    return ask({ channelCount: 1, echoCancellation: false, noiseSuppression: true, autoGainControl: true }).catch(function (e) { if (e && (e.name === 'OverconstrainedError' || e.name === 'TypeError')) return ask(true); throw e; }).catch(function (e) { sess('auto'); throw err(CODES[e && e.name] || 'denied'); }).then(function (st) {
+      var ac, node = null, sp = null, src = null, z = null, dead = false, got = 0, t1 = 0, me = { rate: 0, close: function () { if (dead) return; dead = true; clearTimeout(t1); try { if (node) { node.port.onmessage = null; node.disconnect(); } if (sp) { sp.onaudioprocess = null; sp.disconnect(); } if (src) src.disconnect(); if (z) z.disconnect(); } catch (x) {} st.getTracks().forEach(function (t) { t.onended = null; t.stop(); }); try { ac.close(); } catch (x) {} sess('playback'); } };
+      var block = function (b) { if (dead) return; got++; onBlock(b, me.rate); };
+      try { ac = new AC({ latencyHint: 'interactive' }); } catch (x) { ac = new AC(); } me.rate = ac.sampleRate; me.ac = ac; if (ac.state !== 'running') ac.resume().catch(function () {});
+      st.getAudioTracks().forEach(function (t) { t.onended = function () { if (!dead && me.lost) me.lost(); }; });
+      src = ac.createMediaStreamSource(st); z = ac.createGain(); z.gain.value = 0; z.connect(ac.destination);
+      var old = function () { if (dead || sp || !ac.createScriptProcessor) return; sp = ac.createScriptProcessor(2048, 1, 1); sp.onaudioprocess = function (e) { block(new Float32Array(e.inputBuffer.getChannelData(0))); }; src.connect(sp); sp.connect(z); };
+      var mod = ac.audioWorklet && window.AudioWorkletNode ? ac.audioWorklet.addModule(URL.createObjectURL(new Blob([PROC], { type: 'text/javascript' }))).then(function () { if (dead) return; node = new AudioWorkletNode(ac, 'tlf-mic', { numberOfInputs: 1, numberOfOutputs: 1, channelCount: 1 }); node.port.onmessage = function (e) { block(e.data); }; src.connect(node); node.connect(z); }).catch(old) : Promise.resolve(old());
+      // no sound at all after a moment: wake the audio up, then try the older way
+      t1 = setTimeout(function () { if (got || dead) return; ac.resume().catch(function () {}); t1 = setTimeout(function () { if (!got && !dead) { try { if (node) { node.disconnect(); node = null; } } catch (x) {} old(); } }, 700); }, 900);
+      return mod.then(function () { return me; });
+    });
+  }
+  /** o = { lang, sets, words, max, idle, hush, C, on(state, data) } → Promise<result of the listener> */
+  function hear(o) {
+    if (busy) { try { busy.drop(); } catch (x) {} } if (job) { try { job.drop(); } catch (x) {} }
+    var on = o.on || function () {}, id = ++jid, mic = null, over = false, first = false, tries = 0, wd = 0, fin, bad, out = new Promise(function (ok, no) { fin = ok; bad = no; });
+    var shut = function () { clearTimeout(wd); if (mic) mic.close(); mic = null; if (job && job.id === id) job = null; if (busy === hold) busy = null; };
+    var fail = function (c) { if (over) return; over = true; if (W) W.postMessage({ k: 'drop' }); shut(); bad(err(c)); }, hold = { stop: function () { if (W && first) { W.postMessage({ k: 'stop', id: id }); clearTimeout(wd); wd = setTimeout(function () { fail('engine'); }, 6000); } else fail('cancel'); }, drop: function () { fail('cancel'); } };
+    var open = function () { return tap(function (b, rate) { if (over || !job) return; if (!first) { first = true; W.postMessage({ k: 'start', id: id, o: { lang: o.lang, sets: o.sets, words: o.words, max: o.max, idle: o.idle, hush: o.hush, C: o.C, rate: rate } }); on('ready', {}); clearTimeout(wd); wd = setTimeout(function () { hold.stop(); }, (o.max || 12000) + 4000); } W.postMessage({ k: 'pcm', id: id, b: b }, W.terminate ? [b.buffer] : undefined); }).then(function (m) { if (over) { m.close(); return; } mic = m; m.lost = function () { if (first) hold.stop(); else fail('inuse'); }; clearTimeout(wd); if (!first) wd = setTimeout(function () { again('mute'); }, 4200); }); };
+    var again = function (c) { if (over) return; if (tries++) { fail(c); return; } if (mic) mic.close(); mic = null; first = false; on('open', {}); id = ++jid; job.id = id; setTimeout(function () { if (!over) open().catch(function (e) { fail(e.code || 'denied'); }); }, 350); };
+    job = { id: id, drop: hold.drop, on: function (k, d) { if (over) return; if (k === 'end') { if (d.why === 'mute') { again('mute'); return; } over = true; shut(); if (d.why === 'engine') bad(err('engine')); else setTimeout(function () { fin(d); }, isIOS ? 140 : 0); } else on(k, d); } }; busy = hold;
+    if (!wOk) on('load', {});
+    var t0 = setTimeout(function () { if (!wOk) fail('engine'); }, 45000);
+    load().then(function () { clearTimeout(t0); if (over) return; on('open', {}); return open(); }).catch(function (e) { clearTimeout(t0); fail((e && e.code) || 'engine'); });
+    return out;
+  }
+  /* the big dictionary (126 000 English words), only when a sentence has words the course does not know */
+  var LEX = null;
+  function lex(w) { if (!LEX) { LEX = dir().then(function (D) { return fetch(D + 'tu.txt?v=' + VER); }).then(function (r) { if (!r.ok) throw err('engine'); return r.text(); }); LEX.catch(function () { LEX = null; }); } return LEX.then(function (t) { var o = {}; w.forEach(function (x) { x = String(x).toLowerCase(); if (!/^[a-z][a-z'-]{0,40}$/.test(x)) return; var i = t.indexOf('\n' + x + ' '); if (i >= 0) o[x] = t.slice(i + x.length + 2, t.indexOf('\n', i + 1) < 0 ? undefined : t.indexOf('\n', i + 1)); }); return o; }); }
+  document.addEventListener('visibilitychange', function () { if (document.hidden && job && isIOS) job.drop(); });
   /** answers the messages of TLF; say(m, transfer) sends back to the window that asked */
   function handle(d, say) {
     var id = d.id, on = function (s, t) { say({ tlf: 1, type: 'mic-state', id: id, s: s, text: t || '' }); }, bad = function (e) { say({ tlf: 1, type: 'mic-error', id: id, code: (e && e.code) || 'unsupported' }); }, max = Math.max(2000, Math.min(20000, Number(d.max) || 9000));
     if (d.type === 'mic-stop') { if (busy) busy.stop(); return true; }
+    if (d.type === 'mic-tai') { var st = function () { say({ tlf: 1, type: 'mic-tai', id: id, ver: VER, on: wOk, err: wErr, gum: gum && AC ? 1 : 0 }); }; if (!gum || !AC || !window.WebAssembly) { say({ tlf: 1, type: 'mic-tai', id: id, ver: VER, on: 0, err: 'unsupported', gum: 0 }); return true; } if (d.load) load().then(st, st); else st(); return true; }
+    if (d.type === 'mic-lex') { lex((Array.isArray(d.w) ? d.w : []).slice(0, 80)).then(function (r) { say({ tlf: 1, type: 'mic-lex', id: id, v: r }); }, function () { say({ tlf: 1, type: 'mic-lex', id: id, v: {} }); }); return true; }
+    if (d.type === 'mic-hear') { hear({ lang: d.lang === 'zh' ? 'zh' : 'en', sets: d.sets, words: d.words, max: Math.max(2000, Math.min(60000, Number(d.max) || 12000)), idle: Number(d.idle) || 0, hush: Number(d.hush) || 0, C: d.C, on: function (s, x) { say({ tlf: 1, type: 'mic-state', id: id, s: s, d: x }); } }).then(function (r) { var tr = r.wav ? [r.wav] : []; say({ tlf: 1, type: 'hear-result', id: id, r: r }, tr); }).catch(bad); return true; }
     if (d.type === 'mic-listen') { listen({ lang: d.lang === 'zh-CN' ? 'zh-CN' : 'en-US', max: max, on: on }).then(function (r) { say({ tlf: 1, type: 'mic-result', id: id, alts: r.alts.slice(0, 8) }); }).catch(bad); return true; }
     if (d.type === 'rec-start') { record({ max: max, on: on }).then(function (r) { return new Response(r.blob).arrayBuffer().then(function (b) { say({ tlf: 1, type: 'rec-result', id: id, buf: b, mime: r.mime, dur: r.dur }, [b]); }); }).catch(bad); return true; }
     if (d.type === 'pitch-start') { pitch({ max: max, on: on }).then(function (r) { say({ tlf: 1, type: 'pitch-result', id: id, f: r.f }); }).catch(bad); return true; }
     return false;
   }
-  window.TLFMic = { listen: listen, record: record, pitch: pitch, handle: handle, caps: function () { return { mic: SR ? 1 : 0, rec: gum && window.MediaRecorder ? 1 : 0, pitch: gum && AC ? 1 : 0 }; }, f0: f0, version: '6.8' };
+  window.TLFMic = { listen: listen, record: record, pitch: pitch, handle: handle, caps: function () { return { mic: SR ? 1 : 0, rec: gum && window.MediaRecorder ? 1 : 0, pitch: gum && AC ? 1 : 0 }; }, f0: f0, load: load, hear: hear, ver: VER, version: '7.0' };
 })();
