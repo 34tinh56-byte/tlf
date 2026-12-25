@@ -407,6 +407,7 @@ html.lt-boot .tb-quote b{text-shadow:none}
   window.TLFCam = { open: open, supported: supported, version: '6.7' };
 })();
 </script>
+<script src="mic.js"></script>
 <script>
 (function () {
   'use strict';
@@ -504,6 +505,11 @@ html.lt-boot .tb-quote b{text-shadow:none}
       if (h > 0) { var gap = screenH() - h; if (Math.abs(gap) > 1 && Math.abs(gap) <= 160) { extra = Math.max(0, Math.min(160, extra + gap)); sizeFrame(); } }
     } else if (d.type === 'cam-open') {
       openCam(e.source, e.origin, d);
+    } else if (/^(mic|rec|pitch)-/.test(String(d.type))) {
+      // V6.8 Luyện nói: the microphone belongs to this page; what was heard goes back to TLF only
+      var win = e.source, org = e.origin;
+      if (window.TLFMic) TLFMic.handle(d, function (m, tr) { try { win.postMessage(m, org, tr || []); } catch (x) {} });
+      else try { win.postMessage({ tlf: 1, type: 'mic-error', id: d.id, code: 'unsupported' }, org); } catch (x) {}
     } else if (d.type === 'hello') {
       var s = null; try { s = JSON.parse(read(KEY_TOKEN) || 'null'); } catch (x) {}
       var ok = s && s.t && Number(s.exp) > Date.now();
@@ -511,7 +517,7 @@ html.lt-boot .tb-quote b{text-shadow:none}
     }
   });
   // V6.7 Locket camera: TLF (in the frame) asks, the app opens its own camera screen and sends the photo / video back to TLF only
-  function sendCaps(win, origin) { try { win.postMessage({ tlf: 1, type: 'caps', cam: window.TLFCam && TLFCam.supported() ? 1 : 0, v: '6.7' }, origin); } catch (x) {} }
+  function sendCaps(win, origin) { try { var c = window.TLFMic ? TLFMic.caps() : {}; win.postMessage({ tlf: 1, type: 'caps', cam: window.TLFCam && TLFCam.supported() ? 1 : 0, mic: c.mic || 0, rec: c.rec || 0, pitch: c.pitch || 0, url: location.origin + location.pathname, v: '6.8' }, origin); } catch (x) {} }
   function openCam(win, origin, d) {
     var id = d.id, say = function (m) { try { win.postMessage(m, origin); } catch (x) {} };
     if (!window.TLFCam || !TLFCam.supported()) { say({ tlf: 1, type: 'cam-error', id: id, msg: 'Máy này chưa mở được máy ảnh trong app – hãy chọn ảnh từ Thư viện.' }); return; }
