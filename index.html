@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TLF">
-<meta name="theme-color" content="#F2F2F7" id="themeColor">
+<meta name="theme-color" content="#FFFFFF" id="themeColor">
 <script>
   // V6.5: status bar + start screen = the colour of the TLF page last time (light, dark or glow); "Tự động" and a first start follow the phone.
   // Painted before anything else, so the top of the screen is never black on a light page.
@@ -19,7 +19,7 @@
       var sys = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
       var tc = localStorage.getItem('tlf-theme-color') || '', dk = localStorage.getItem('tlf-theme-dark'), auto = localStorage.getItem('tlf-theme-auto') === '1';
       var known = C.test(tc) && (dk === '1' || dk === '0'), dark = auto || !known ? sys : dk === '1';
-      if (auto || !known) tc = dark ? '#000000' : '#F2F2F7';
+      if (auto || !known) tc = dark ? '#101218' : '#FFFFFF';
       document.getElementById('themeColor').setAttribute('content', tc);
       de.style.setProperty('--sb', tc); de.style.backgroundColor = tc;
       if (!dark) de.classList.add('lt-boot');
@@ -54,84 +54,69 @@
 <link rel="apple-touch-startup-image" href="splash-640x1136.png" media="(prefers-color-scheme: dark) and (device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash-l-640x1136.png" media="(prefers-color-scheme: light) and (device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
 <style>
-  :root{--bg:#F6F7FB;--card:#FFFFFF;--text:#0F172A;--muted:#64748B;--line:#E2E8F0;--pri:#EA580C;--pri2:#E11D48;--brand:radial-gradient(120% 70% at 50% 0%,#18203A 0%,#090C14 55%,#05070B 100%)}
+  :root{--bg:#F6F7FB;--card:#FFFFFF;--text:#0F172A;--muted:#64748B;--line:#E2E8F0;--pri:#2447E0;--pri2:#2447E0;--brand:radial-gradient(120% 70% at 50% 0%,#18203A 0%,#090C14 55%,#05070B 100%)}
   @media (prefers-color-scheme: dark){:root{--bg:#0B1220;--card:#111A2E;--text:#E2E8F0;--muted:#94A3B8;--line:#1E293B}}
   *{box-sizing:border-box}
-  html{background:var(--sb,#F2F2F7)}
+  html{background:var(--sb,#FFFFFF)}
   html,body{margin:0;height:100%;color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%;overscroll-behavior:none}
-  body{position:fixed;inset:0;overflow:hidden;background:var(--sb,#F2F2F7)}
-  #app{position:fixed;left:0;top:0;width:1px;min-width:100%;height:100%;border:0;background:var(--sb,#F2F2F7);opacity:0;transition:opacity .35s}
+  body{position:fixed;inset:0;overflow:hidden;background:var(--sb,#FFFFFF)}
+  #app{position:fixed;left:0;top:0;width:1px;min-width:100%;height:100%;border:0;background:var(--sb,#FFFFFF);opacity:0;transition:opacity .35s}
   #sa{position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
   #app.ready{opacity:1}
   .screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));text-align:center;z-index:2;background:var(--brand);color:#fff;transition:opacity .35s;overflow:auto}
   .screen[hidden]{display:none}
   .screen.fade{opacity:0;pointer-events:none}
-  .logo{width:96px;height:96px;filter:drop-shadow(0 16px 30px rgba(139,92,246,.45)) drop-shadow(0 0 22px rgba(255,61,127,.28))}
+  .logo{width:72px;height:72px}
   h1{margin:16px 0 4px;font-size:28px;letter-spacing:2px}
   p{margin:6px 0;color:rgba(255,255,255,.86);font-size:15px;line-height:1.5;max-width:340px}
   .spin{width:26px;height:26px;margin-top:22px;border-radius:50%;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;animation:sp .8s linear infinite}
   @keyframes sp{to{transform:rotate(360deg)}}
-  .box{width:100%;max-width:380px;background:var(--card);color:var(--text);box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 50px -20px rgba(242,107,58,.35);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:18px;text-align:left}
+  .box{width:100%;max-width:380px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:18px;text-align:left}
   label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px}
   input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
   button{font:inherit;font-weight:700;font-size:16px;border:0;border-radius:12px;padding:13px 18px;cursor:pointer}
-  .pri{width:100%;margin-top:12px;color:#fff;background:linear-gradient(135deg,#FB923C,var(--pri2))}
+  .pri{width:100%;margin-top:12px;color:#fff;background:var(--pri)}
   .ghost{background:transparent;color:#fff;padding:10px}
   .screen>.pri{background:#fff;color:var(--pri)}
-  html.lt-boot .screen{background:#F2F2F7;color:#111114}
+  html.lt-boot .screen{background:#fff;color:#141B3C}
   html.lt-boot .screen p{color:#3C3C43}
   html.lt-boot .screen h1{color:#111114}
   html.lt-boot .ghost{color:var(--pri)}
-  html.lt-boot .screen>.pri{background:linear-gradient(135deg,#FB923C,var(--pri2));color:#fff}
-  html.lt-boot .box{box-shadow:0 18px 50px rgba(0,0,0,.12)}
+  html.lt-boot .screen>.pri{background:var(--pri);color:#fff}
   .box .err{color:#DC2626}
   .err{color:#FEE2E2;font-size:13px;margin-top:8px;min-height:18px}
   ol{margin:10px 0 0;padding-left:20px;color:var(--muted);font-size:13.5px;line-height:1.6}
   .slow{margin-top:14px;font-size:14px}
   /* V6.5: the same start screen as inside TLF (night or light), so opening the app flows straight into TLF's own start screen */
   #boot{padding:0;background:none}
-  #slow{position:fixed;left:0;right:0;bottom:calc(30px + env(safe-area-inset-bottom));z-index:2147483001;display:flex;flex-direction:column;align-items:center}
+  #slow{position:fixed;left:18px;right:18px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:2147483001;display:flex;flex-direction:column;align-items:flex-start}#slow .ghost{padding:10px 0}
   #slow[hidden]{display:none}
   #slow p{margin:0 0 4px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.25)}
-/* V6.7: màn hình chờ – logo "Hoa TLF", chữ TLF khối, thanh tải màu bốn cánh hoa (giống trong TLF) */
-#tlfBoot{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#EEF1F7;background:#05070B;font-family:'Be Vietnam Pro',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;transition:opacity .5s ease,transform .5s ease;--tb1:#F26B3A;--tb2:#FF8A5C}
-#tlfBoot.out{opacity:0;transform:scale(1.03);pointer-events:none}
-.tb-bg{position:absolute;inset:0;pointer-events:none;background:radial-gradient(900px 600px at 50% 38%,#121a2b 0%,transparent 62%)}
-.tb-bg i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;animation:tbFloat 9s ease-in-out infinite alternate}
-.tb-bg .b1{width:420px;height:420px;left:-120px;top:-120px;background:#3F5BFF;opacity:.42}
-.tb-bg .b2{width:380px;height:380px;right:-130px;bottom:-140px;background:#8B5CF6;opacity:.36;animation-delay:-3s}
-.tb-bg .b3{width:240px;height:240px;left:55%;top:58%;background:#38BDF8;opacity:.12;animation-delay:-6s}
-.tb-bg:after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px;-webkit-mask-image:radial-gradient(circle at 50% 42%,#000,transparent 70%);mask-image:radial-gradient(circle at 50% 42%,#000,transparent 70%)}
-.tb-c{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px;max-width:92vw}
-.tb-icon{width:96px;height:96px;border-radius:24px;filter:drop-shadow(0 18px 34px rgba(139,92,246,.42)) drop-shadow(0 0 26px rgba(255,61,127,.28));animation:tbPulse 2.8s ease-in-out infinite}
-.tb-icon svg{display:block;width:100%;height:100%}
-.tb-word{margin:22px 0 2px;height:34px;line-height:0;color:#fff}
-.tb-word svg{display:block;height:100%;width:auto}
-.tb-bar{position:relative;width:136px;height:4px;margin:20px auto 0;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}
-.tb-bar i{position:absolute;top:0;bottom:0;left:-40%;width:40%;border-radius:4px;background:linear-gradient(90deg,#FF8A1F,#FF3D7F,#8B5CF6,#22C3EE);animation:tbBar 1.25s ease-in-out infinite}
-@keyframes tbBar{to{left:100%}}
-.tb-tag{margin:6px 0 0;font-size:13px;color:#8C95A8;letter-spacing:.3px}
-.tb-hi{margin:24px 0 0;font-size:15.5px;font-weight:600;min-height:20px;color:#EEF1F7}
-.tb-step{margin:8px 0 0;font-size:12.5px;color:#8C95A8;min-height:18px;transition:opacity .25s}
-.tb-quote{position:absolute;left:24px;right:24px;bottom:calc(28px + env(safe-area-inset-bottom,0px));margin:0 auto;max-width:460px;text-align:center;font-size:13px;line-height:1.55;color:#8C95A8}
-.tb-quote b{display:block;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--tb1);margin-bottom:3px;text-shadow:0 0 12px color-mix(in srgb,var(--tb1) 60%,transparent)}
-@keyframes tbPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
-@keyframes tbFloat{to{transform:translate3d(36px,26px,0) scale(1.08)}}
-@media (prefers-reduced-motion:reduce){#tlfBoot *{animation:none!important}}
-/* V6.5: màn hình chờ sáng – nền Sáng, hoặc Tự động khi iPhone đang ở chế độ sáng */
-html.lt-boot{background:#F2F2F7}
-html.lt-boot #tlfBoot{color:#111114;background:#F2F2F7}
-html.lt-boot .tb-bg{background:radial-gradient(900px 600px at 50% 38%,#FFFFFF 0%,transparent 64%)}
-html.lt-boot .tb-bg .b1{background:#8FB0FF;opacity:.34}
-html.lt-boot .tb-bg .b2{background:#D2C4FF;opacity:.38}
-html.lt-boot .tb-bg .b3{background:var(--tb1);opacity:.12}
-html.lt-boot .tb-bg:after{background-image:radial-gradient(rgba(0,0,0,.055) 1px,transparent 1px)}
-html.lt-boot .tb-icon{filter:drop-shadow(0 16px 30px rgba(91,33,182,.3)) drop-shadow(0 8px 16px rgba(0,0,0,.12))}
-html.lt-boot .tb-word{color:#111114}
-html.lt-boot .tb-bar{background:rgba(0,0,0,.08)}
-html.lt-boot .tb-tag,html.lt-boot .tb-step,html.lt-boot .tb-quote{color:#6E6E73}
-html.lt-boot .tb-hi{color:#111114}
-html.lt-boot .tb-quote b{text-shadow:none}
+/* V9.0: opening screen = today's sheet of the calendar. The number stands exactly where it stands on the Hôm nay page, so opening TLF feels like one move. */
+@font-face{font-family:"TLF9";src:url(data:font/woff2;base64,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) format("woff2");font-weight:800;font-display:block}
+@font-face{font-family:"TLF9";src:url(data:font/woff2;base64,d09GMgABAAAAAANsAA8AAAAABqgAAAMUAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhwbgQ4cKgZgP1NUQVQqAGQRCAqEdIQNATYCJAM0CyAABCAFeAcgGxwFUVQwngG+OIjHOFNLBOqa+SE84ZQxG99uPHy/xu/ct/tFBBGTqInkJeCNhIfIdKplk/15O/2X+F3i+pqa3q3J4NyxGQ6T35zv8/9657R938Tl9MemRe9jNomjKMGxcSzsAs3G5AQ7T4smyBiLyrzIsL2Btkm2wn4JfVigGpAkSS6UKhcClUaaLs1fuHy92uN7zp/ULodiZHQgjh04e1I5GV4uqUO5pPtRDDdRklFU/FGIUCrJ5EqVKZde0OhFaHJsoMGQmZCnhqy3EtLNtBnL/Pax09gYTrn2psYfYMuqhQu90bvnpzyKyeThPQLia3qB3jIhlAs0C3RLlw4dPh+QBERp1hskZGiWCTTLrUa9ehl6R4pnPYd7zvb86/mpKLI9i8+F/xH22qT3ciYAoqgo1CG8remJCtzCO8zFcEAqKClYIMQlooAiJc/i8QgKjsUnxiIIg5BoPAzyyUAqG5yEhulhLAy/IY03fjSRXeqNkSdOMCjbLRRHo68QBWxnCvG5hjzU8K4Hs8lwNme1MZhEt5xeC9DUW2GHeOOWdNesSmsrgvIeyY4eifJ2aBgVg1AcAYmoHJRGlQPEhrCl0aysppaq8K+MeH8Ol8fll29lZX6H5ceXDz20Ut1twght3eH23XGr6GYnt+X1HkNH6NjoVCOpcXHlPASKR+L+FEJLLZuTp4C4yokhwU5aptrGicQJ6ySRMNY2ddFGxEcPX1GrNqMgmGdjQ28qYGi3+okQwzmrNimRraRUkM7FPFWZU3UzWQb4HQci0xmo3HjefJ5H6UCBUtU/MDdQ7dQsWuUFqmYLUgLthcvGqRxp6hUkUv9soVTc94E9JKZXDCi+pYbrbcp2LpgpELH4y8MNM3dxp39jZNkn+LCmB/Bx/c9vimw6aU+pBP7P33WaKf0fnjZ9uc5V8dXYNEiy3EQDkJlf5gvYbL/jbrgmUKeXZJz83sJMIDcxKssrhFamkNRqNQmq9X9uqUajrXbYBftd0NtyRxxy2HlrHXDIBcftcdYmB6o/tsBl5521x1ynHLdfBhQYSwEA) format("woff2");font-weight:800;font-display:block;unicode-range:U+102,U+1AF,U+1EA2,U+1EAC,U+1EE6,U+1EE8}
+#tlfBoot{position:fixed;inset:0;z-index:2147483000;overflow:hidden;color:#F2F4FA;background:#101218;font-family:'Be Vietnam Pro',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;text-align:left;transition:opacity .35s ease;--tbk:#2447E0;--tbq:#FFE066}
+#tlfBoot.out{opacity:0;pointer-events:none}
+.tb-s{position:absolute;left:0;right:0;top:0;height:520px}
+.tb-p{position:absolute;left:0;right:0;top:0;height:330px;background:var(--tbq)}
+.tb-b{position:absolute;left:0;top:238px;width:192px;height:192px;display:grid;place-items:center;background:var(--tbk);color:#fff}
+.tb-b b{font:800 166px/1 TLF9,"Arial Black",Arial,sans-serif;letter-spacing:-.05em;transform:translate(-.02em,.035em)}
+.tb-t{position:absolute;left:208px;right:14px;top:344px}
+.tb-t b{display:block;font:800 34px/1 TLF9,"Arial Black",Arial,sans-serif;letter-spacing:-.012em;color:color-mix(in srgb,var(--tbk) 62%,#fff)}
+.tb-t span{display:block;margin-top:7px;font-size:14.5px;line-height:1.4;font-weight:600}
+.tb-l{position:absolute;left:18px;right:18px;top:450px}
+#tlfBoot .tb-l p{margin:0;max-width:none;font-size:21px;line-height:1.42;font-weight:600;letter-spacing:-.018em;color:inherit}
+.tb-l i{display:block;position:relative;height:4px;margin-top:18px;overflow:hidden;background:#2A2F3B}
+.tb-l i::after{content:"";position:absolute;top:0;bottom:0;left:0;width:34%;background:var(--tbk);animation:tb9 1.15s cubic-bezier(.45,0,.55,1) infinite alternate}
+@keyframes tb9{to{left:66%}}
+.tb-w{position:absolute;left:18px;bottom:calc(26px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:11px}
+.tb-icon{width:38px;height:38px}.tb-icon svg{display:block;width:100%;height:100%}.tb-word{height:19px;line-height:0;color:inherit}.tb-word svg{display:block;height:100%;width:auto}
+html.lt-boot #tlfBoot{color:#141B3C;background:#fff}html.lt-boot .tb-t b{color:var(--tbk)}html.lt-boot .tb-l i{background:#E6E9F0}
+@media (max-height:600px){.tb-w{display:none}}
+@media (max-width:360px){.tb-b{width:162px;height:162px}.tb-b b{font-size:138px}.tb-t{left:178px;top:320px}.tb-t b{font-size:28px}.tb-l{top:420px}}
+@media (min-width:761px){.tb-s{left:50%;right:auto;top:50%;width:640px;height:600px;transform:translate(-50%,-52%)}.tb-p{height:372px}.tb-b{top:252px;width:232px;height:232px}.tb-b b{font-size:200px}.tb-t{left:254px;top:396px}.tb-t b{font-size:46px}.tb-t span{font-size:16px}.tb-l{left:0;right:0;top:512px}.tb-l p{font-size:25px}.tb-w{left:28px}}
+@media (prefers-reduced-motion:reduce){#tlfBoot *{animation:none!important}.tb-l i::after{width:100%}}
+html.lt-boot{background:var(--sb,#fff)}
 </style>
 </head>
 <body>
@@ -149,36 +134,23 @@ html.lt-boot .tb-quote b{text-shadow:none}
 </script>
 <div id="boot" class="screen">
   <div id="tlfBoot" role="status" aria-label="TLF đang mở">
-    <div class="tb-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
-    <div class="tb-c"><div class="tb-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="tbI67b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#251C52"/><stop offset="1" stop-color="#0A0C1D"/></linearGradient><radialGradient id="tbI67h" cx=".3" cy="0" r=".95"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".17"/><stop offset=".6" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><linearGradient id="tbI67p0" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="-46"><stop offset="0" stop-color="#FF8A1F"/><stop offset=".55" stop-color="#FF8A1F"/><stop offset="1" stop-color="#FFC266"/></linearGradient><linearGradient id="tbI67p1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="-46"><stop offset="0" stop-color="#FF3D7F"/><stop offset=".55" stop-color="#FF3D7F"/><stop offset="1" stop-color="#FF9CC0"/></linearGradient><linearGradient id="tbI67p2" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="-46"><stop offset="0" stop-color="#8B5CF6"/><stop offset=".55" stop-color="#8B5CF6"/><stop offset="1" stop-color="#C4B0FF"/></linearGradient><linearGradient id="tbI67p3" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="-46"><stop offset="0" stop-color="#22C3EE"/><stop offset=".55" stop-color="#22C3EE"/><stop offset="1" stop-color="#9BEBFF"/></linearGradient><radialGradient id="tbI67g"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".38" stop-color="#FFFFFF" stop-opacity=".55"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><filter id="tbI67f" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter></defs><rect width="120" height="120" rx="27" fill="url(#tbI67b)"/><rect width="120" height="120" rx="27" fill="url(#tbI67h)"/><g transform="translate(60 60) scale(1.000) translate(-60 -60)"><g filter="url(#tbI67f)" opacity=".55"><path d="M0 0C-13 -5 -21 -22 -12 -37C-5 -48 12 -47 17 -33C21 -20 12 -7 0 0Z" transform="translate(60 60) rotate(14.0) translate(2.0 0) scale(1.000)" fill="url(#tbI67p0)" /><path d="M0 0C-13 -5 -21 -22 -12 -37C-5 -48 12 -47 17 -33C21 -20 12 -7 0 0Z" transform="translate(60 60) rotate(104.0) translate(2.0 0) scale(1.000)" fill="url(#tbI67p1)" /><path d="M0 0C-13 -5 -21 -22 -12 -37C-5 -48 12 -47 17 -33C21 -20 12 -7 0 0Z" transform="translate(60 60) rotate(194.0) translate(2.0 0) scale(1.000)" fill="url(#tbI67p2)" /><path d="M0 0C-13 -5 -21 -22 -12 -37C-5 -48 12 -47 17 -33C21 -20 12 -7 0 0Z" transform="translate(60 60) rotate(284.0) translate(2.0 0) scale(1.000)" fill="url(#tbI67p3)" /></g><g style="isolation:isolate"><path d="M0 0C-13 -5 -21 -22 -12 -37C-5 -48 12 -47 17 -33C21 -20 12 -7 0 0Z" transform="translate(60 60) rotate(14.0) translate(2.0 0) scale(1.000)" fill="url(#tbI67p0)" style="mix-blend-mode:screen"/><path d="M0 0C-13 -5 -21 -22 -12 -37C-5 -48 12 -47 17 -33C21 -20 12 -7 0 0Z" transform="translate(60 60) rotate(104.0) translate(2.0 0) scale(1.000)" fill="url(#tbI67p1)" style="mix-blend-mode:screen"/><path d="M0 0C-13 -5 -21 -22 -12 -37C-5 -48 12 -47 17 -33C21 -20 12 -7 0 0Z" transform="translate(60 60) rotate(194.0) translate(2.0 0) scale(1.000)" fill="url(#tbI67p2)" style="mix-blend-mode:screen"/><path d="M0 0C-13 -5 -21 -22 -12 -37C-5 -48 12 -47 17 -33C21 -20 12 -7 0 0Z" transform="translate(60 60) rotate(284.0) translate(2.0 0) scale(1.000)" fill="url(#tbI67p3)" style="mix-blend-mode:screen"/></g><circle cx="60" cy="60" r="14" fill="url(#tbI67g)"/><path d="M60.00 52.00Q62.24 57.76 68.00 60.00Q62.24 62.24 60.00 68.00Q57.76 62.24 52.00 60.00Q57.76 57.76 60.00 52.00Z" fill="#FFFFFF"/></g><rect x=".75" y=".75" width="118.5" height="118.5" rx="26.4" fill="none" stroke="#FFFFFF" stroke-opacity=".12" stroke-width="1.5"/></svg></div>
-      <div class="tb-word"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 116" role="img" aria-label="TLF"><path d="M8 8H86A12 12 0 0 1 86 32H59V104A12 12 0 0 1 35 104V32H8A12 12 0 0 1 8 8ZM108 20A12 12 0 0 1 132 20V84H168A12 12 0 0 1 168 108H120A12 12 0 0 1 108 96ZM186 20A12 12 0 0 1 198 8H252A12 12 0 0 1 252 32H210V46H242A12 12 0 0 1 242 70H210V104A12 12 0 0 1 186 104Z" fill="currentColor"/></svg></div><p class="tb-tag">Công việc · Học tập · Cuộc sống</p><div class="tb-bar" aria-hidden="true"><i></i></div><p class="tb-hi" id="tbHi"></p><p class="tb-step" id="tbStep"></p></div>
-    <p class="tb-quote" id="tbQuote"></p></div>
+    <div class="tb-s"><div class="tb-p"></div><div class="tb-b"><b id="tbD"></b></div><div class="tb-t"><b id="tbW"></b><span id="tbM"></span></div><div class="tb-l"><p id="tbHi"></p><i aria-hidden="true"></i></div></div>
+    <div class="tb-w" aria-hidden="true"><div class="tb-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="tbI67b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#251C52"/><stop offset="1" stop-color="#0A0C1D"/></linearGradient><radialGradient id="tbI67h" cx=".3" cy="0" r=".95"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".17"/><stop offset=".6" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><linearGradient id="tbI67p0" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="-46"><stop offset="0" stop-color="#FF8A1F"/><stop offset=".55" stop-color="#FF8A1F"/><stop offset="1" stop-color="#FFC266"/></linearGradient><linearGradient id="tbI67p1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="-46"><stop offset="0" stop-color="#FF3D7F"/><stop offset=".55" stop-color="#FF3D7F"/><stop offset="1" stop-color="#FF9CC0"/></linearGradient><linearGradient id="tbI67p2" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="-46"><stop offset="0" stop-color="#8B5CF6"/><stop offset=".55" stop-color="#8B5CF6"/><stop offset="1" stop-color="#C4B0FF"/></linearGradient><linearGradient id="tbI67p3" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="-46"><stop offset="0" stop-color="#22C3EE"/><stop offset=".55" stop-color="#22C3EE"/><stop offset="1" stop-color="#9BEBFF"/></linearGradient><radialGradient id="tbI67g"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".38" stop-color="#FFFFFF" stop-opacity=".55"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><filter id="tbI67f" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter></defs><rect width="120" height="120" rx="27" fill="url(#tbI67b)"/><rect width="120" height="120" rx="27" fill="url(#tbI67h)"/><g transform="translate(60 60) scale(1.000) translate(-60 -60)"><g filter="url(#tbI67f)" opacity=".55"><path d="M0 0C-13 -5 -21 -22 -12 -37C-5 -48 12 -47 17 -33C21 -20 12 -7 0 0Z" transform="translate(60 60) rotate(14.0) translate(2.0 0) scale(1.000)" fill="url(#tbI67p0)" /><path d="M0 0C-13 -5 -21 -22 -12 -37C-5 -48 12 -47 17 -33C21 -20 12 -7 0 0Z" transform="translate(60 60) rotate(104.0) translate(2.0 0) scale(1.000)" fill="url(#tbI67p1)" /><path d="M0 0C-13 -5 -21 -22 -12 -37C-5 -48 12 -47 17 -33C21 -20 12 -7 0 0Z" transform="translate(60 60) rotate(194.0) translate(2.0 0) scale(1.000)" fill="url(#tbI67p2)" /><path d="M0 0C-13 -5 -21 -22 -12 -37C-5 -48 12 -47 17 -33C21 -20 12 -7 0 0Z" transform="translate(60 60) rotate(284.0) translate(2.0 0) scale(1.000)" fill="url(#tbI67p3)" /></g><g style="isolation:isolate"><path d="M0 0C-13 -5 -21 -22 -12 -37C-5 -48 12 -47 17 -33C21 -20 12 -7 0 0Z" transform="translate(60 60) rotate(14.0) translate(2.0 0) scale(1.000)" fill="url(#tbI67p0)" style="mix-blend-mode:screen"/><path d="M0 0C-13 -5 -21 -22 -12 -37C-5 -48 12 -47 17 -33C21 -20 12 -7 0 0Z" transform="translate(60 60) rotate(104.0) translate(2.0 0) scale(1.000)" fill="url(#tbI67p1)" style="mix-blend-mode:screen"/><path d="M0 0C-13 -5 -21 -22 -12 -37C-5 -48 12 -47 17 -33C21 -20 12 -7 0 0Z" transform="translate(60 60) rotate(194.0) translate(2.0 0) scale(1.000)" fill="url(#tbI67p2)" style="mix-blend-mode:screen"/><path d="M0 0C-13 -5 -21 -22 -12 -37C-5 -48 12 -47 17 -33C21 -20 12 -7 0 0Z" transform="translate(60 60) rotate(284.0) translate(2.0 0) scale(1.000)" fill="url(#tbI67p3)" style="mix-blend-mode:screen"/></g><circle cx="60" cy="60" r="14" fill="url(#tbI67g)"/><path d="M60.00 52.00Q62.24 57.76 68.00 60.00Q62.24 62.24 60.00 68.00Q57.76 62.24 52.00 60.00Q57.76 57.76 60.00 52.00Z" fill="#FFFFFF"/></g><rect x=".75" y=".75" width="118.5" height="118.5" rx="26.4" fill="none" stroke="#FFFFFF" stroke-opacity=".12" stroke-width="1.5"/></svg></div><div class="tb-word"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 116" role="img" aria-label="TLF"><path d="M8 8H86A12 12 0 0 1 86 32H59V104A12 12 0 0 1 35 104V32H8A12 12 0 0 1 8 8ZM108 20A12 12 0 0 1 132 20V84H168A12 12 0 0 1 168 108H120A12 12 0 0 1 108 96ZM186 20A12 12 0 0 1 198 8H252A12 12 0 0 1 252 32H210V46H242A12 12 0 0 1 242 70H210V104A12 12 0 0 1 186 104Z" fill="currentColor"/></svg></div></div>
+  </div>
   <div class="slow" id="slow" hidden><p>Mạng hơi chậm, TLF vẫn đang mở…</p><button class="ghost" onclick="reloadApp()">Thử lại</button></div>
 </div>
 <script>(function () {
   var b = document.getElementById('tlfBoot'); if (!b) return;
   window.__tlfBootT0 = Date.now();
-  var h = new Date().getHours(), part = h >= 5 && h < 11 ? 'morning' : h >= 11 && h < 17 ? 'day' : h >= 17 && h < 20 ? 'evening' : 'night';
-  b.className += ' tb-' + part;
-  var cfg = {}; try { cfg = JSON.parse(localStorage.getItem('tlf-boot') || '{}') || {}; } catch (e) { cfg = {}; }
-  var p = window.__tlfPaint || {}, c1 = cfg.p || p.p, c2 = cfg.p2 || p.p2, ok = function (c) { return /^(#[0-9a-fA-F]{3,8}|rgb\(\d{1,3}, ?\d{1,3}, ?\d{1,3}\))$/.test(c || ''); };
-  if (ok(c1)) { b.style.setProperty('--tb1', c1); b.style.setProperty('--primary', c1); }
-  if (ok(c2)) { b.style.setProperty('--tb2', c2); b.style.setProperty('--primary-2', c2); }
-  var late = h >= 23 || h < 5, hi = late ? 'Khuya rồi' : { morning: 'Chào buổi sáng', day: 'Chào buổi chiều', evening: 'Chào buổi tối', night: 'Chào buổi tối' }[part];
-  if (h >= 11 && h < 13) hi = 'Chào buổi trưa';
-  var name = String(cfg.name || '').slice(0, 30), el = function (id) { return document.getElementById(id); };
-  if (el('tbHi')) el('tbHi').textContent = hi + (name ? ', ' + name : '') + (late ? ' – nhớ nghỉ ngơi nhé 🌙' : ' 👋');
-  var Q = [['Mỗi ngày một chút', 'việc nhỏ làm đều đặn sẽ thành thành quả lớn.'], ['Hôm nay', 'chỉ cần tốt hơn hôm qua một chút là đủ.'], ['Kế hoạch rõ ràng', 'đầu óc nhẹ nhàng.'],
-    ['Nghỉ ngơi', 'cũng là một phần của tiến bộ.'], ['Tiết kiệm từ khoản nhỏ', 'an tâm cho những ngày lớn.'], ['Người thương', 'dành cho họ chút thời gian hôm nay nhé.'],
-    ['Học một chút mỗi ngày', 'hiểu sâu theo thời gian.'], ['Bắt đầu từ việc dễ nhất', 'để lấy đà cho cả ngày.'], ['Uống đủ nước', 'và nhớ mỉm cười nhé.'],
-    ['Mẹo', 'gõ “Viết báo cáo mai 8h-10h” để tạo việc có giờ bắt đầu.'], ['Mẹo', 'gõ “ăn trưa 45k” ở ô thêm nhanh để ghi chi tiêu.'], ['Mẹo', 'Lịch → ✨ Xếp việc vào giờ trống để TLF tự tìm giờ làm việc.'],
-    ['Mẹo', 'bật “Tự động ghi” cho khoản chi hằng ngày trong Lịch trình chi tiêu.'], ['Một ngày được sắp xếp', 'là một ngày nhẹ nhõm.'],
-    ['Mẹo', 'trong Ghi chú, gõ @ để nhắc một việc, một người, một ngày giờ.'], ['Mẹo', 'nút ⋯ ở góc phải gom mọi tiện ích, chọn nút hiện ngoài trong Cài đặt.']];
-  var q = Q[Math.floor(Math.random() * Q.length)];
-  if (el('tbQuote')) el('tbQuote').innerHTML = '<b>' + q[0] + '</b>' + q[1];
-  var steps = ['Đang mở không gian của bạn…', 'Đang đồng bộ với Google Sheets…', 'Đang sắp xếp lịch hôm nay…', 'Sắp xong rồi…'], i = 0;
-  var st = el('tbStep'); if (st) st.textContent = steps[0];
-  window.__tlfBootIv = setInterval(function () { if (!st || i >= steps.length - 1) return; i++; st.style.opacity = 0; setTimeout(function () { st.textContent = steps[i]; st.style.opacity = .88; }, 220); }, 1700);
+  var n = new Date(), h = n.getHours(), w = n.getDay(), el = function (id) { return document.getElementById(id); };
+  var K = [['#DE2130', '#CDE7FF'], ['#2447E0', '#FFE066'], ['#0B8A4E', '#FFD0E2'], ['#DD420F', '#BFE6FF'], ['#7440E0', '#DDF58A'], ['#D42E7E', '#FFE98A'], ['#0A8A85', '#FFDCA8']][w];
+  var cfg = {}, one = ''; try { cfg = JSON.parse(localStorage.getItem('tlf-boot') || '{}') || {}; } catch (e) { cfg = {}; }
+  try { one = JSON.parse(localStorage.getItem('tlf-c9') || '""'); } catch (e) { one = ''; }
+  one = [one, cfg.k].filter(function (c) { return /^#[0-9a-fA-F]{6}$/.test(c || ''); })[0];
+  b.style.setProperty('--tbk', one || K[0]); b.style.setProperty('--tbq', K[1]);
+  el('tbD').textContent = n.getDate(); el('tbW').textContent = ['CHỦ NHẬT', 'THỨ HAI', 'THỨ BA', 'THỨ TƯ', 'THỨ NĂM', 'THỨ SÁU', 'THỨ BẢY'][w]; el('tbM').textContent = 'Tháng ' + (n.getMonth() + 1) + ', ' + n.getFullYear();
+  var hi = h >= 23 || h < 4 ? 'Khuya rồi' : h < 11 ? 'Chào buổi sáng' : h < 13 ? 'Chào buổi trưa' : h < 18 ? 'Chào buổi chiều' : 'Chào buổi tối', name = String(cfg.name || '').slice(0, 30);
+  el('tbHi').textContent = hi + (name ? ', ' + name : '');
 })();
 </script>
 
@@ -494,8 +466,8 @@ html.lt-boot .tb-quote b{text-shadow:none}
       setTheme(String(d.color || ''), typeof d.dark === 'boolean' ? d.dark : undefined, typeof d.auto === 'boolean' ? d.auto : undefined);
     } else if (d.type === 'boot') {
       // V6.4.3: colours and first name for the start screen next time (checked: colours only, a short plain name)
-      var C = /^(#[0-9a-fA-F]{3,8}|rgb\(\d{1,3}, ?\d{1,3}, ?\d{1,3}\))$/, p1 = String(d.p || ''), p2 = String(d.p2 || ''), nm = String(d.name || '').replace(/[<>&"'\u0000-\u001f]/g, '').slice(0, 30);
-      if (C.test(p1) && C.test(p2)) store('tlf-boot', JSON.stringify({ p: p1, p2: p2, name: nm }));
+      var C = /^(#[0-9a-fA-F]{3,8}|rgb\(\d{1,3}, ?\d{1,3}, ?\d{1,3}\))$/, p1 = String(d.p || ''), p2 = String(d.p2 || ''), nm = String(d.name || '').replace(/[<>&"'\u0000-\u001f]/g, '').slice(0, 30), k1 = /^#[0-9a-fA-F]{6}$/.test(String(d.k || '')) ? String(d.k) : '';
+      if (C.test(p1) && C.test(p2)) store('tlf-boot', JSON.stringify({ p: p1, p2: p2, name: nm, k: k1 }));
     } else if (d.type === 'ui' || d.type === 'caps?') {
       tlfWin = e.source; tlfOrigin = e.origin; sendInsets(); sendCaps(e.source, e.origin);
       if (d.type === 'caps?') return;

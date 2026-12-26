@@ -30,7 +30,7 @@ h1{margin:6px 0 0;font-size:21px}p{margin:0;color:var(--mu);max-width:300px;font
   'use strict';
   // TLF (trang Apps Script) mở cửa sổ này vì trang đó không được dùng micro. Chỉ nhận lệnh từ khung của Apps Script và chỉ trả lời cho khung đó.
   var OK = /^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)*\.googleusercontent\.com$/, $ = function (i) { return document.getElementById(i); }, t = function (x) { $('t').textContent = x; }, one = [];
-  if (!window.opener) { t('Mở từ TLF nhé'); $('s').textContent = 'Trang này chỉ dùng khi bạn bấm nút micro trong mục Tự học của TLF.'; return; }
+  if (!window.opener) { t('Mở từ TLF nhé'); $('s').textContent = 'Trang này chỉ dùng khi bạn bấm nút micro trong mục Cùng học ngôn ngữ mới của TLF.'; return; }
   var MSG = { denied: 'Micro đang bị chặn', nomic: 'Máy chưa có micro', inuse: 'Micro đang bận', engine: 'Chưa tải được bộ nghe', nospeech: 'Chưa nghe thấy gì', mute: 'Micro không có tiếng', cancel: 'Sẵn sàng' };
   function words(set) { $('w').textContent = ''; one = (set || []).slice(0, 16).map(function (w) { var b = document.createElement('b'); b.textContent = w.w === '*' ? '…' : String(w.w || '').slice(0, 24); $('w').appendChild(b); return b; }); }
   window.addEventListener('message', function (e) {
