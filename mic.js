@@ -1,4 +1,4 @@
-/* TLF V7.0 – micro cho phần Luyện nói (dùng chung cho app iPhone và cửa sổ noi.html trên máy tính).
+/* TLF V8.0 – micro cho phần Luyện nói (dùng chung cho app iPhone và cửa sổ noi.html trên máy tính).
    TLFMic.hear: bộ nghe riêng của TLF (thư mục tai/) chấm từng âm ngay trên máy, không gửi giọng nói đi đâu.
    TLFMic.listen: bộ nhận giọng của trình duyệt (chỉ dùng khi chưa có thư mục tai/). TLFMic.record: ghi âm để tự nghe lại. TLFMic.pitch: đường thanh điệu. */
 (function () {
@@ -77,13 +77,13 @@
     });
   }
   /* ---------- bộ nghe riêng: micro → tai/tai.js (chạy trong luồng phụ) ---------- */
-  var VER = 700, here = (function () { try { return document.currentScript.src.replace(/[^/]*$/, ''); } catch (x) { return ''; } })(), W = null, wOk = 0, wP = null, wErr = '', job = null, jid = 0;
+  var VER = 800, here = (function () { try { return document.currentScript.src.replace(/[^/]*$/, ''); } catch (x) { return ''; } })(), W = null, wOk = 0, wP = null, wErr = '', job = null, jid = 0;
   function route(m) { if (m.k === 'load') { if (m.ok) wOk = 1; else wErr = m.msg || 'load'; if (wP) { var q = wP; if (m.ok) q.ok(m); else { wP = null; q.no(err('engine')); } } return; } if (job && m.id === job.id) job.on(m.k, m.d || {}); }
   var DIR = '', dP = null;
-  /** the five files sit in the folder tai/ or, when they were uploaded without the folder, right beside the app */
+  /** the five files sit right beside the app (since 8.0) or in the folder tai/ (7.0); the ones beside the app are newer */
   function dir() {
     if (DIR) return Promise.resolve(DIR); if (dP) return dP; var has = function (d) { return fetch(d + 'tai.js?v=' + VER, { method: 'HEAD' }).then(function (r) { return r.ok; }); }, keep = '';
-    dP = has(here + 'tai/').then(function (y) { return y ? here + 'tai/' : has(here).then(function (z) { return z ? here : ''; }); }).then(function (d) { if (d) { try { localStorage.setItem('tlf-tai-dir', d); } catch (x) {} } return d; }, function () { try { keep = localStorage.getItem('tlf-tai-dir') || ''; } catch (x) {} return keep; }).then(function (d) { DIR = d; dP = null; return d || here + 'tai/'; });
+    dP = has(here).then(function (y) { return y ? here : has(here + 'tai/').then(function (z) { return z ? here + 'tai/' : ''; }); }).then(function (d) { if (d) { try { localStorage.setItem('tlf-tai-dir', d); } catch (x) {} } return d; }, function () { try { keep = localStorage.getItem('tlf-tai-dir') || ''; } catch (x) {} return keep; }).then(function (d) { DIR = d; dP = null; return d || here + 'tai/'; });
     return dP;
   }
   /** starts the listener once; the first time it downloads about 3.5 MB and keeps it */
