@@ -1,8 +1,8 @@
 // TLF V11: keeps the whole page (code, look, photos) on the device, one cache for each version, so opening TLF does not wait for the network.
 // Your data always comes from your own Google Apps Script and is never kept here.
-const ID = '1115720c264', C = 'tlf-v11-' + ID, PH = 'tlf-p10', MIC = './mic.js?v=800';
+const ID = '112644c2f69', C = 'tlf-v11-' + ID, PH = 'tlf-p10', MIC = './mic.js?v=800';
 const CORE = ['./index.html', './tlf.css?v=' + ID, './tlf.js?v=' + ID, MIC, './manifest.webmanifest', './logo.svg', './icon-192.png', './apple-touch-icon.png', './bv-400-vi.woff2', './bv-400-la.woff2', './bv-500-vi.woff2', './bv-500-la.woff2', './bv-600-vi.woff2', './bv-600-la.woff2', './bv-700-vi.woff2', './bv-700-la.woff2', './bv-800-vi.woff2', './bv-800-la.woff2'];
-const SUM = { css: '0211b21b42c0571ef22c2caa691a42d9639a9d4e3c074987e2434ad4ea9cc76e', js: '64f4b6e20858fb1c0b0dc95542ac0a02f8dbce6768decc212c4ba1b1eb7edfe6' };
+const SUM = { css: 'e425ae2fc3e0dc32ed0e6938c61ac15a8cd3c87c83f10bbb346b2f9132a00d49', js: 'd657bec259d6796771cbfdcd05d6449e4e1351a6a808bd26728f32ee9a755e2c' };
 const here = u => new URL(u, self.registration.scope).href;
 // an upload that is only half done: a tlf.js or tlf.css of another version is never kept, the next opening tries again
 const right = (u, r) => { const k = (/^\.\/tlf\.(css|js)\?/.exec(u) || [])[1]; return !k || !self.crypto || !crypto.subtle ? Promise.resolve(true) : r.clone().arrayBuffer().then(b => crypto.subtle.digest('SHA-256', b)).then(d => [...new Uint8Array(d)].map(x => ('0' + x.toString(16)).slice(-2)).join('') === SUM[k]); };
@@ -13,5 +13,5 @@ self.addEventListener('fetch', e => {
   const path = './' + u.href.slice(self.registration.scope.length).replace(/#.*$/, '');
   if (q.mode === 'navigate') { if (/^\.\/(index\.html)?(\?|$)/.test(path)) e.respondWith(caches.open(C).then(c => c.match(here('./index.html'))).then(r => r || fetch(q))); return; }
   if (CORE.includes(path) && path !== './index.html') { e.respondWith(caches.open(C).then(c => c.match(here(path)).then(r => r || fetch(q).then(n => { if (n.ok) { const k = n.clone(); right(path, n.clone()).then(y => y && c.put(here(path), k)).catch(() => {}); } return n; })))); return; }
-  if (/^\.\/(?![12][0-9a-f])[a-z0-9-]+\.webp$/.test(path)) e.respondWith(caches.open(PH).then(c => c.match(q.url).then(r => r || fetch(q).then(n => { if (n.ok) c.put(q.url, n.clone()); return n; }))));
+  if (/^\.\/((?![12][0-9a-f])[a-z0-9-]+\.webp|pw-vn[a-z-]*\.woff2)$/.test(path)) e.respondWith(caches.open(PH).then(c => c.match(q.url).then(r => r || fetch(q).then(n => { if (n.ok) c.put(q.url, n.clone()); return n; }))));
 });
