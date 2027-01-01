@@ -1,8 +1,8 @@
 // TLF V11: keeps the whole page (code, look, photos) on the device, one cache for each version, so opening TLF does not wait for the network.
 // Your data always comes from your own Google Apps Script and is never kept here.
-const ID = '112644c2f69', C = 'tlf-v11-' + ID, PH = 'tlf-p10', MIC = './mic.js?v=800';
+const ID = '1132ca3b59b', C = 'tlf-v11-' + ID, PH = 'tlf-p10', MIC = './mic.js?v=800';
 const CORE = ['./index.html', './tlf.css?v=' + ID, './tlf.js?v=' + ID, MIC, './manifest.webmanifest', './logo.svg', './icon-192.png', './apple-touch-icon.png', './bv-400-vi.woff2', './bv-400-la.woff2', './bv-500-vi.woff2', './bv-500-la.woff2', './bv-600-vi.woff2', './bv-600-la.woff2', './bv-700-vi.woff2', './bv-700-la.woff2', './bv-800-vi.woff2', './bv-800-la.woff2'];
-const SUM = { css: 'e425ae2fc3e0dc32ed0e6938c61ac15a8cd3c87c83f10bbb346b2f9132a00d49', js: 'd657bec259d6796771cbfdcd05d6449e4e1351a6a808bd26728f32ee9a755e2c' };
+const SUM = { css: 'af6893bf2b62c517501718a9dbe5e4c9c091dd356439371fd9e64b290b8c10cc', js: '7e86307b996bd97b156c930cb5c0d3cb2697f4dfb4214e2cc0582b4d66e6aeed' };
 const here = u => new URL(u, self.registration.scope).href;
 // an upload that is only half done: a tlf.js or tlf.css of another version is never kept, the next opening tries again
 const right = (u, r) => { const k = (/^\.\/tlf\.(css|js)\?/.exec(u) || [])[1]; return !k || !self.crypto || !crypto.subtle ? Promise.resolve(true) : r.clone().arrayBuffer().then(b => crypto.subtle.digest('SHA-256', b)).then(d => [...new Uint8Array(d)].map(x => ('0' + x.toString(16)).slice(-2)).join('') === SUM[k]); };
